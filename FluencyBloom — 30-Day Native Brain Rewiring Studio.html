@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <!-- Full PWA & iOS/Android App Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FluencyBloom" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#FFFDF7" />
+  <title>FluencyBloom — 30-Day Native Brain Rewiring Studio</title>
+  <!-- ... existing code ... -->
+  <style>
+    body {
+      background-color: #FFFBF5;
+      color: #2D3142;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top);
+    }
+    .safe-bottom {
+      padding-bottom: calc(0.4rem + env(safe-area-inset-bottom));
+    }
+    /* ... existing code ... */
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+  <!-- ... existing code ... -->
+      <!-- Desktop Page Title -->
+      <div class="hidden lg:flex items-center gap-2.5">
+        <h2 id="page-title" class="font-display font-bold text-xl text-ink">30-Day Native Sprint</h2>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-matcha/15 text-matchaDark">B2 → C1+</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-lavender/15 text-lavenderDark">v2.0 PWA</span>
+      </div>
+
+      <!-- Right Controls: Voice Engine Pill + Focus Timer + Immersion Toggle + Cloud & AI Pill -->
+      <div class="flex items-center gap-2 sm:gap-2.5 ml-auto flex-wrap justify-end">
+        <!-- Clickable Cloud & AI Sync Status Pill -->
+        <button id="header-sync-pill" onclick="openSettingsModal()" title="Setup Personal Gemini AI & Multi-Device Cloud Sync" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold transition shadow-sm bg-white border-creamDark text-ink hover:border-matcha">
+          <span id="header-sync-dot" class="w-2 h-2 rounded-full bg-butter"></span>
+          <span id="header-sync-text">⚙️ Setup Cloud & AI</span>
+        </button>
+
+        <!-- Dual-Engine Voice Control Pill -->
+        <!-- ... existing code ... -->
+      </div>
+    </header>
+    <!-- ... existing code ... -->
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-creamDark px-2 pt-1.5 safe-bottom flex justify-around items-center z-30 shadow-cozy">
+    <!-- ... existing code ... -->
+  </nav>
+
+  <!-- ==================== CLOUD, AI & PWA SETTINGS MODAL ==================== -->
+  <div id="settings-modal" class="hidden fixed inset-0 bg-ink/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <div>
+          <h3 class="font-display font-bold text-lg text-ink">⚙️ Cloud Sync & Personal AI Setup</h3>
+          <p class="text-[11px] text-inkLight">Saved locally on your device only. Safe for GitHub Pages!</p>
+        </div>
+        <button onclick="closeSettingsModal()" class="text-inkLight hover:text-ink text-xl font-bold">✕</button>
+      </div>
+
+      <!-- 1. Personal Gemini AI Connection -->
+      <div class="bg-lavender/5 p-4 rounded-2xl border border-lavender/20 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-display font-bold text-sm text-lavenderDark">✨ 1. Personal Gemini AI Key</span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-[11px] font-bold text-lavender hover:underline">Get Free Key ↗</a>
+        </div>
+        <p class="text-[11px] text-inkLight">Lấy API Key miễn phí tại <strong>aistudio.google.com</strong> để AI chấm chữa & phát âm chạy độc lập trên mọi thiết bị.</p>
+        <div class="flex gap-1.5">
+          <input id="cfg-api-key" type="password" placeholder="AIzaSy... (Leave blank inside Gemini Canvas)" class="flex-1 bg-white border border-creamDark rounded-xl px-3 py-2 text-xs font-mono">
+          <button onclick="toggleApiKeyVisibility()" id="btn-toggle-key" class="px-2.5 py-2 rounded-xl bg-white border border-creamDark text-xs font-bold">👁️</button>
+        </div>
+        <div class="flex gap-2 items-center">
+          <select id="cfg-model" class="flex-1 bg-white border border-creamDark rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Fast & Free Tier)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Analysis)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash (Backup)</option>
+          </select>
+          <button onclick="testPersonalAI()" id="btn-test-ai" class="px-3.5 py-2 rounded-xl bg-lavender text-white font-bold hover:bg-lavenderDark transition">Test AI</button>
+        </div>
+      </div>
+
+      <!-- 2. Real-Time Multi-Device Cloud Sync -->
+      <div class="bg-matcha/5 p-4 rounded-2xl border border-matcha/25 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-display font-bold text-sm text-matchaDark">☁️ 2. Real-Time Cloud Sync (iPhone ↔ Tablet ↔ PC)</span>
+          <span id="modal-sync-status" class="text-[10px] font-bold text-inkLight">Local Only</span>
+        </div>
+        <p class="text-[11px] text-inkLight">Dán link <strong>Firebase Realtime Database</strong> + <strong>Mã đồng bộ cá nhân</strong> để dữ liệu tự nhảy giữa các máy.</p>
+        <input id="cfg-fb-url" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full bg-white border border-creamDark rounded-xl px-3 py-2 text-xs font-mono">
+        <input id="cfg-sync-id" type="text" placeholder="Personal Sync Code (e.g., minh-fluency-2026)" class="w-full bg-white border border-creamDark rounded-xl px-3 py-2 text-xs font-mono">
+        <div class="flex gap-2">
+          <button onclick="saveCloudAIConfig()" class="flex-1 py-2 rounded-xl bg-matcha text-white font-bold hover:bg-matchaDark transition">💾 Save & Connect</button>
+          <button onclick="syncNowManual()" class="px-3.5 py-2 rounded-xl bg-white border border-matcha/40 text-matchaDark font-bold hover:bg-matcha/10 transition">☁️ Sync Now</button>
+          <button onclick="testCloudConnection()" class="px-3 py-2 rounded-xl bg-white border border-creamDark text-ink font-bold hover:bg-cream transition">Test</button>
+        </div>
+      </div>
+
+      <!-- 3. Quick 2-Second Device Transfer (Copy/Paste Setup String) -->
+      <div class="bg-cream p-3.5 rounded-2xl border border-creamDark space-y-2 text-xs">
+        <div class="font-bold text-ink">⚡ Quick Setup Transfer (Copy sang iPhone / Tablet trong 2 giây)</div>
+        <div class="flex gap-2">
+          <button onclick="copySetupConfigString()" class="flex-1 py-2 rounded-xl bg-ink text-white font-bold hover:opacity-90 transition">📋 Copy Setup String</button>
+          <button onclick="togglePasteSetupBox()" class="flex-1 py-2 rounded-xl bg-white border border-creamDark text-ink font-bold hover:bg-creamDark transition">📥 Import Setup String</button>
+        </div>
+        <div id="paste-setup-box" class="hidden flex gap-1.5 pt-1">
+          <input id="cfg-paste-input" type="text" placeholder="Paste setup string here..." class="flex-1 bg-white border border-creamDark rounded-xl px-3 py-1.5 text-xs font-mono">
+          <button onclick="importSetupConfigString()" class="px-3 py-1.5 rounded-xl bg-lavender text-white font-bold">Apply</button>
+        </div>
+      </div>
+
+      <!-- 4. Backup, App Updates & Reset -->
+      <div class="space-y-2 text-xs pt-1 border-t border-creamDark">
+        <div class="flex gap-2">
+          <button onclick="exportDataJSON()" class="flex-1 py-2 rounded-xl bg-cream hover:bg-creamDark text-ink font-bold transition">⬇ Export JSON</button>
+          <label class="flex-1 py-2 rounded-xl bg-cream hover:bg-creamDark text-ink font-bold transition text-center cursor-pointer">
+            ⬆ Import JSON
+            <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden">
+          </label>
+          <button onclick="checkForAppUpdates()" class="flex-1 py-2 rounded-xl bg-butter/40 hover:bg-butter text-amber-900 font-bold transition">🔄 Check Updates</button>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-inkLight px-1">
+          <span>Canvas UID: <span id="modal-user-id" class="font-mono">Standalone</span></span>
+          <button onclick="closeSettingsModal(); openResetModal();" class="text-coralDark font-bold hover:underline">🔄 Reset Memory to Day 1</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ... existing code ... -->
+  <script type="module">
+    // ... existing code ...
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'fluencybloom-studio';
+    let db = null, auth = null, currentUser = null;
+    const LS_STATE_KEY = 'fluencybloom_state_v2';
+    const LS_CONFIG_KEY = 'fluencybloom_config_v2';
+    let syncDebounceTimer = null;
+
+    const userConfig = {
+      apiKey: '',
+      model: 'gemini-2.5-flash',
+      fbUrl: '',
+      syncId: ''
+    };
+
+    function loadUserConfig() {
+      try {
+        const raw = localStorage.getItem(LS_CONFIG_KEY);
+        if (raw) Object.assign(userConfig, JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    function persistUserConfig() {
+      try { localStorage.setItem(LS_CONFIG_KEY, JSON.stringify(userConfig)); } catch (e) {}
+    }
+
+    function normalizeSyncId(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 48);
+    }
+
+    function cleanFirebaseUrl(url) {
+      return String(url || '').trim().replace(/\/+$/, '');
+    }
+
+    function getFreshInitialState() {
+      return {
+        updatedAt: Date.now(),
+        // ... existing code ...
+        adaptivePlan: null
+      };
+    }
+
+    const appState = getFreshInitialState();
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LS_STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          Object.assign(appState, parsed);
+        }
+      } catch (e) {}
+    }
+
+    function saveLocalState() {
+      try {
+        appState.updatedAt = Date.now();
+        localStorage.setItem(LS_STATE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    // Dynamic 512x512 PNG Mochi Owl Icon + Web App Manifest for iOS/Android/Desktop PWA
+    function initPWA() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        // Warm cream rounded background
+        ctx.fillStyle = '#FFFDF7';
+        ctx.fillRect(0, 0, 512, 512);
+        // Soft matcha gradient circle
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#5CB88A');
+        grad.addColorStop(1, '#8B7CF6');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(256, 256, 210, 0, Math.PI * 2);
+        ctx.fill();
+        // Mochi Owl Body
+        ctx.fillStyle = '#8B7CF6';
+        ctx.beginPath();
+        ctx.ellipse(256, 285, 130, 125, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Belly
+        ctx.fillStyle = '#FFFBF5';
+        ctx.beginPath();
+        ctx.ellipse(256, 315, 86, 80, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Eyes
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(206, 235, 42, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(306, 235, 42, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#2D3142';
+        ctx.beginPath(); ctx.arc(212, 235, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(300, 235, 20, 0, Math.PI * 2); ctx.fill();
+        // Beak
+        ctx.fillStyle = '#FFD166';
+        ctx.beginPath();
+        ctx.moveTo(240, 258); ctx.lineTo(272, 258); ctx.lineTo(256, 286); ctx.closePath();
+        ctx.fill();
+
+        const iconDataUrl = canvas.toDataURL('image/png');
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = iconDataUrl;
+        document.head.appendChild(appleIcon);
+
+        const manifest = {
+          name: 'FluencyBloom — 30-Day Native Studio',
+          short_name: 'FluencyBloom',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#FFFDF7',
+          theme_color: '#FFFDF7',
+          icons: [{ src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+    }
+    // ... existing code ...
+    // =========================================================================
+    // 2. REAL-TIME MULTI-DEVICE CLOUD SYNC (FIREBASE REST + CANVAS FALLBACK)
+    // =========================================================================
+    function updateSyncUI(status, text) {
+      const dotColor = status === 'synced' ? 'bg-matcha' : status === 'syncing' ? 'bg-lavender animate-pulse' : status === 'error' ? 'bg-coral' : 'bg-butter';
+      const sDot = document.getElementById('sync-dot');
+      const sLbl = document.getElementById('sync-label');
+      const hDot = document.getElementById('header-sync-dot');
+      const hTxt = document.getElementById('header-sync-text');
+      const mStat = document.getElementById('modal-sync-status');
+      if (sDot) sDot.className = `w-2 h-2 rounded-full ${dotColor}`;
+      if (sLbl) sLbl.textContent = text;
+      if (hDot) hDot.className = `w-2 h-2 rounded-full ${dotColor}`;
+      if (hTxt) hTxt.textContent = text;
+      if (mStat) mStat.textContent = text;
+    }
+
+    function getRestSyncEndpoint() {
+      const base = cleanFirebaseUrl(userConfig.fbUrl);
+      const id = normalizeSyncId(userConfig.syncId);
+      if (!base || !id) return null;
+      return `${base}/fluencybloom_users/${id}.json`;
+    }
+
+    async function pullFromCloudRest(silent = true) {
+      const endpoint = getRestSyncEndpoint();
+      if (!endpoint) return false;
+      try {
+        updateSyncUI('syncing', '🔄 Syncing...');
+        const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const remote = await res.json();
+        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        if (remote && typeof remote === 'object' && (remote.updatedAt || 0) > (appState.updatedAt || 0)) {
+          Object.assign(appState, remote);
+          localStorage.setItem(LS_STATE_KEY, JSON.stringify(appState));
+          renderAll();
+          if (!silent) showToast("☁️ Pulled latest progress from Cloud!", "matcha");
+        } else if (!remote) {
+          await pushToCloudRest(true);
+        }
+        updateSyncUI('synced', `☁️ Synced ${timeStr}`);
+        return true;
+      } catch (err) {
+        updateSyncUI('error', '⚠️ Cloud Error');
+        if (!silent) showToast("⚠️ Could not reach Firebase URL. Check rules/URL.", "coral");
+        return false;
+      }
+    }
+
+    async function pushToCloudRest(silent = true) {
+      const endpoint = getRestSyncEndpoint();
+      if (!endpoint) return false;
+      try {
+        updateSyncUI('syncing', '🔄 Syncing...');
+        const payload = {
+          updatedAt: appState.updatedAt || Date.now(),
+          currentDay: appState.currentDay,
+          completedMissions: appState.completedMissions,
+          totalStudyMinutes: appState.totalStudyMinutes,
+          streak: appState.streak,
+          xp: appState.xp,
+          speakingSessions: appState.speakingSessions.slice(-30),
+          chunks: appState.chunks.slice(-100),
+          writingHistory: appState.writingHistory.slice(-20),
+          gameHighScores: appState.gameHighScores,
+          adaptivePlan: appState.adaptivePlan
+        };
+        const res = await fetch(endpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        updateSyncUI('synced', `☁️ Synced ${timeStr}`);
+        if (!silent) showToast("☁️ Progress synced to Cloud!", "matcha");
+        return true;
+      } catch (err) {
+        updateSyncUI('error', '⚠️ Sync Failed');
+        if (!silent) showToast("⚠️ Cloud upload failed. Saved locally.", "coral");
+        return false;
+      }
+    }
+
+    async function initFirebase() {
+      // Priority 1: Standalone Firebase Realtime Database REST Sync
+      if (getRestSyncEndpoint()) {
+        await pullFromCloudRest(true);
+        return;
+      }
+      // Priority 2: Built-in Gemini Canvas Firebase
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          updateSyncUI('local', '⚙️ Setup Cloud & AI');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+          if (user) {
+            currentUser = user;
+            updateSyncUI('synced', '☁️ Canvas Synced');
+            document.getElementById('modal-user-id').textContent = user.uid;
+            await loadFromFirestore();
+          }
+        });
+      } catch (err) {
+        updateSyncUI('local', '⚙️ Setup Cloud & AI');
+      }
+    }
+    // ... existing code ...
+    async function saveToFirestore() {
+      saveLocalState();
+      // Debounced Real-Time REST Sync if configured
+      if (getRestSyncEndpoint()) {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = setTimeout(() => pushToCloudRest(true), 600);
+        return;
+      }
+      // Built-in Canvas Firestore fallback
+      if (!db || !currentUser) return;
+      try {
+        const stateRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'studio', 'mainState_v2');
+        await setDoc(stateRef, {
+          updatedAt: appState.updatedAt,
+          currentDay: appState.currentDay,
+          completedMissions: appState.completedMissions,
+          totalStudyMinutes: appState.totalStudyMinutes,
+          streak: appState.streak,
+          xp: appState.xp,
+          speakingSessions: appState.speakingSessions.slice(-30),
+          chunks: appState.chunks.slice(-100),
+          writingHistory: appState.writingHistory.slice(-20),
+          gameHighScores: appState.gameHighScores,
+          adaptivePlan: appState.adaptivePlan
+        }, { merge: true });
+      } catch (err) {
+        console.warn("Save error:", err);
+      }
+    }
+
+    // =========================================================================
+    // 3. GEMINI AI ENGINE (DUAL-MODE: PERSONAL API KEY OR CANVAS RUNTIME)
+    // =========================================================================
+    function getActiveApiKey() {
+      return (userConfig.apiKey || '').trim();
+    }
+
+    async function callGeminiAPI(prompt, systemInstruction = "") {
+      const apiKey = getActiveApiKey();
+      const preferred = userConfig.model || "gemini-2.5-flash";
+      const models = Array.from(new Set([preferred, "gemini-2.5-flash", "gemini-2.5-flash-preview-09-2025"]));
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {})
+      };
+
+      let lastErr = null;
+      for (const model of models) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              if (res.status === 404) break;
+              if (res.status === 400 || res.status === 403) {
+                throw new Error("Invalid or missing Gemini API Key. Open ⚙️ Setup Cloud & AI!");
+              }
+              throw new Error(`HTTP ${res.status}`);
+            }
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text) return text;
+            throw new Error("Empty Gemini response");
+          } catch (err) {
+            lastErr = err;
+            await new Promise(r => setTimeout(r, 700 * Math.pow(2, attempt)));
+          }
+        }
+      }
+      throw lastErr || new Error("Gemini AI unavailable");
+    }
+    // ... existing code ...
+      async speakWithGeminiTTS(text, rate = 1.0) {
+        try {
+          const cacheKey = text.toLowerCase();
+          if (this.cache.has(cacheKey)) {
+            this.audioEl.src = this.cache.get(cacheKey);
+            this.audioEl.playbackRate = rate;
+            this.setPlayingState(true, false);
+            await this.audioEl.play();
+            return;
+          }
+
+          this.setPlayingState(false, true);
+          const apiKey = getActiveApiKey();
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+          // ... existing code ...
+        } catch (err) {
+          this.setPlayingState(false, false);
+          showToast("⚠️ Audio unavailable. On iPhone, turn off Silent Mode or add your Gemini API Key in ⚙️ Setup!", "coral");
+        }
+      },
+      // ... existing code ...
+    };
+
+    // Unlock iOS Safari AudioContext & SpeechSynthesis on first touch/click
+    let audioUnlocked = false;
+    function unlockIOSAudio() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          if (ctx.state === 'suspended') ctx.resume();
+        }
+        if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+      } catch (e) {}
+    }
+    document.addEventListener('touchstart', unlockIOSAudio, { once: true, passive: true });
+    document.addEventListener('click', unlockIOSAudio, { once: true });
+    // ... existing code ...
+    // =========================================================================
+    // 12. SETTINGS, CLOUD/AI CONFIG, QUICK TRANSFER & APP UPDATES
+    // =========================================================================
+    window.openSettingsModal = () => {
+      document.getElementById('cfg-api-key').value = userConfig.apiKey || '';
+      document.getElementById('cfg-model').value = userConfig.model || 'gemini-2.5-flash';
+      document.getElementById('cfg-fb-url').value = userConfig.fbUrl || '';
+      document.getElementById('cfg-sync-id').value = userConfig.syncId || '';
+      document.getElementById('settings-modal').classList.remove('hidden');
+    };
+    window.closeSettingsModal = () => document.getElementById('settings-modal').classList.add('hidden');
+    window.openResetModal = () => document.getElementById('reset-modal').classList.remove('hidden');
+    window.closeResetModal = () => document.getElementById('reset-modal').classList.add('hidden');
+
+    window.toggleApiKeyVisibility = () => {
+      const inp = document.getElementById('cfg-api-key');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    };
+
+    window.saveCloudAIConfig = async () => {
+      userConfig.apiKey = document.getElementById('cfg-api-key').value.trim();
+      userConfig.model = document.getElementById('cfg-model').value;
+      userConfig.fbUrl = cleanFirebaseUrl(document.getElementById('cfg-fb-url').value);
+      userConfig.syncId = normalizeSyncId(document.getElementById('cfg-sync-id').value);
+      document.getElementById('cfg-sync-id').value = userConfig.syncId;
+      persistUserConfig();
+      showToast("💾 Configuration saved locally!", "matcha");
+      if (getRestSyncEndpoint()) {
+        await pullFromCloudRest(false);
+      } else {
+        updateSyncUI('local', userConfig.apiKey ? '✨ AI Ready (Local)' : '⚙️ Setup Cloud & AI');
+      }
+    };
+
+    window.testPersonalAI = async () => {
+      userConfig.apiKey = document.getElementById('cfg-api-key').value.trim();
+      userConfig.model = document.getElementById('cfg-model').value;
+      persistUserConfig();
+      const btn = document.getElementById('btn-test-ai');
+      btn.disabled = true;
+      btn.textContent = "Testing...";
+      try {
+        const reply = await callGeminiAPI("Reply in 5 words: FluencyBloom AI is connected!", "Be concise.");
+        showToast(`✅ AI Connected: "${reply.trim().slice(0, 40)}"`, "matcha");
+      } catch (err) {
+        showToast(`❌ ${err.message}`, "coral");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Test AI";
+      }
+    };
+
+    window.testCloudConnection = async () => {
+      userConfig.fbUrl = cleanFirebaseUrl(document.getElementById('cfg-fb-url').value);
+      userConfig.syncId = normalizeSyncId(document.getElementById('cfg-sync-id').value);
+      persistUserConfig();
+      if (!getRestSyncEndpoint()) {
+        showToast("⚠️ Enter both Firebase URL and Sync Code first!", "coral");
+        return;
+      }
+      await pullFromCloudRest(false);
+    };
+
+    window.syncNowManual = async () => {
+      if (!getRestSyncEndpoint()) {
+        showToast("⚠️ Please save your Firebase URL & Sync Code first!", "coral");
+        return;
+      }
+      await pushToCloudRest(false);
+    };
+
+    window.copySetupConfigString = () => {
+      userConfig.apiKey = document.getElementById('cfg-api-key').value.trim();
+      userConfig.model = document.getElementById('cfg-model').value;
+      userConfig.fbUrl = cleanFirebaseUrl(document.getElementById('cfg-fb-url').value);
+      userConfig.syncId = normalizeSyncId(document.getElementById('cfg-sync-id').value);
+      persistUserConfig();
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(userConfig))));
+      const ta = document.createElement('textarea');
+      ta.value = encoded;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast("📋 Setup String copied! Paste it on your iPhone/Tablet.", "lavender");
+    };
+
+    window.togglePasteSetupBox = () => {
+      document.getElementById('paste-setup-box').classList.toggle('hidden');
+    };
+
+    window.importSetupConfigString = async () => {
+      const raw = document.getElementById('cfg-paste-input').value.trim();
+      if (!raw) return;
+      try {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        Object.assign(userConfig, decoded);
+        persistUserConfig();
+        openSettingsModal();
+        document.getElementById('paste-setup-box').classList.add('hidden');
+        showToast("✅ Quick Setup imported! Syncing Cloud...", "matcha");
+        if (getRestSyncEndpoint()) await pullFromCloudRest(false);
+      } catch (e) {
+        showToast("❌ Invalid Setup String.", "coral");
+      }
+    };
+
+    window.checkForAppUpdates = async () => {
+      showToast("🔄 Checking for latest app version...", "lavender");
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (e) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now());
+      window.location.replace(url.toString());
+    };
+    // ... existing code ...
+    window.onload = function() {
+      loadUserConfig();
+      loadLocalState();
+      initPWA();
+      VoiceEngine.init();
+      switchTab('home');
+      setSpeakMode('432');
+      selectTutorScenario('interview');
+      setSkillsSubtab('detox');
+      selectGame('taboo');
+      loadNextQuizQuestion();
+      loadNextToneQuestion();
+      renderAll();
+      initFirebase();
+
+      // Auto-sync when returning to app on iPhone/Tablet/PC
+      window.addEventListener('focus', () => { if (getRestSyncEndpoint()) pullFromCloudRest(true); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && getRestSyncEndpoint()) pullFromCloudRest(true);
+      });
+    };
+  </script>
+</body>
+</html>

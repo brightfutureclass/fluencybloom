@@ -1,0 +1,3015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FluencyBloom" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#FFFBF5" />
+  <title>FluencyBloom — 30-Day Native Brain Rewiring Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       FLUENCYBLOOM v2.1 — SELF-CONTAINED COZY STUDIO DESIGN SYSTEM
+       ===================================================================== */
+    :root {
+      --cream: #FFFBF5;
+      --cream-soft: #F7F1E8;
+      --cream-dark: #EAE0D2;
+      --white: #FFFFFF;
+      --matcha: #4CAF7C;
+      --matcha-dark: #3B8F63;
+      --matcha-soft: #E9F7EF;
+      --coral: #FF7E67;
+      --coral-dark: #E8624B;
+      --coral-soft: #FFF0ED;
+      --lavender: #8B7CFF;
+      --lavender-dark: #6E5EEB;
+      --lavender-soft: #F1EFFF;
+      --butter: #FFD166;
+      --butter-soft: #FFF8E1;
+      --ink: #2D3142;
+      --ink-muted: #6B7280;
+      --shadow-sm: 0 2px 8px rgba(45, 49, 66, 0.05);
+      --shadow-md: 0 8px 24px rgba(45, 49, 66, 0.07);
+      --shadow-lg: 0 16px 40px rgba(45, 49, 66, 0.14);
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top);
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--matcha);
+      box-shadow: 0 0 0 3px rgba(76, 175, 124, 0.16);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       APP SHELL LAYOUT (DESKTOP SIDEBAR + MOBILE BOTTOM NAV)
+       ===================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      display: none;
+      width: 256px;
+      flex-shrink: 0;
+      background: var(--white);
+      border-right: 1px solid var(--cream-dark);
+      padding: 20px 16px;
+      flex-direction: column;
+      gap: 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 960px) {
+      .sidebar {
+        display: flex;
+      }
+    }
+
+    .brand-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--matcha-soft), var(--lavender-soft));
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink-muted);
+      text-align: left;
+    }
+
+    .nav-btn:hover {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .nav-btn.active {
+      background: var(--matcha-soft);
+      color: var(--matcha-dark);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      width: 24px;
+      text-align: center;
+    }
+
+    .sidebar-mochi {
+      background: var(--cream);
+      border: 1px solid var(--cream-dark);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .sidebar-mochi:hover {
+      border-color: var(--lavender);
+    }
+
+    .mochi-bubble {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Main Column */
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 960px) {
+      .main-col {
+        padding-bottom: 36px;
+      }
+    }
+
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 251, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cream-dark);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (min-width: 960px) {
+      .top-header {
+        padding: 14px 28px;
+      }
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .pill-matcha { background: var(--matcha-soft); color: var(--matcha-dark); }
+    .pill-lavender { background: var(--lavender-soft); color: var(--lavender-dark); }
+    .pill-coral { background: var(--coral-soft); color: var(--coral-dark); }
+    .pill-butter { background: var(--butter-soft); color: #9A6700; }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .ctrl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--white);
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ctrl-pill:hover {
+      border-color: var(--matcha);
+    }
+
+    .ctrl-pill select {
+      border: none;
+      padding: 0;
+      width: auto;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .ctrl-pill-btn {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--butter);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .status-dot.synced { background: var(--matcha); }
+    .status-dot.syncing { background: var(--lavender); animation: pulse 1s infinite; }
+    .status-dot.error { background: var(--coral); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Content Area */
+    .content-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    @media (min-width: 960px) {
+      .content-wrap {
+        padding: 24px 28px;
+      }
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--cream-dark);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 18px rgba(45, 49, 66, 0.06);
+    }
+
+    @media (min-width: 960px) {
+      .mobile-nav {
+        display: none;
+      }
+    }
+
+    .mob-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      min-width: 52px;
+    }
+
+    .mob-btn .mob-ico {
+      font-size: 19px;
+      line-height: 1.1;
+    }
+
+    .mob-btn.active {
+      color: var(--matcha-dark);
+      background: var(--matcha-soft);
+    }
+
+    /* =====================================================================
+       CARDS, GRIDS, BUTTONS & TYPOGRAPHY
+       ===================================================================== */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-soft {
+      background: var(--cream);
+      border: 1px solid var(--cream-dark);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .btn-matcha { background: var(--matcha); color: #fff; }
+    .btn-matcha:hover { background: var(--matcha-dark); }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-coral:hover { background: var(--coral-dark); }
+    .btn-lavender { background: var(--lavender); color: #fff; }
+    .btn-lavender:hover { background: var(--lavender-dark); }
+    .btn-butter { background: var(--butter); color: var(--ink); }
+    .btn-ink { background: var(--ink); color: #fff; }
+    .btn-outline {
+      background: var(--white);
+      border: 1.5px solid var(--cream-dark);
+      color: var(--ink);
+    }
+    .btn-outline:hover {
+      border-color: var(--matcha);
+      background: var(--cream);
+    }
+
+    /* Sub-tabs */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subtab-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .subtab-btn.active {
+      background: var(--matcha);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(76, 175, 124, 0.25);
+    }
+
+    /* KPI Cards */
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 900;
+      margin-top: 4px;
+      color: var(--ink);
+    }
+
+    /* Day Grid (30-Day Sprint) */
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .day-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .day-cell {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1.5px solid var(--cream-dark);
+      background: var(--cream);
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .day-cell.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .day-cell.done {
+      background: var(--matcha-soft);
+      border-color: var(--matcha);
+      color: var(--matcha-dark);
+    }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 1.5px solid var(--cream-dark);
+      background: var(--cream);
+    }
+
+    .mission-item.completed {
+      background: var(--matcha-soft);
+      border-color: rgba(76, 175, 124, 0.45);
+    }
+
+    .mission-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--matcha);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Timer Display */
+    .big-timer {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    /* Chat Window */
+    .chat-box {
+      height: 350px;
+      overflow-y: auto;
+      background: var(--cream);
+      border: 1px solid var(--cream-dark);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+
+    .msg-ai {
+      align-self: flex-start;
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--matcha);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    /* Clickable Chunk Highlights in Miner */
+    .miner-chunk {
+      display: inline-block;
+      background: var(--lavender-soft);
+      color: var(--lavender-dark);
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid rgba(139, 124, 255, 0.3);
+      margin: 1px 2px;
+    }
+
+    .miner-chunk:hover {
+      background: var(--lavender);
+      color: #fff;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(45, 49, 66, 0.52);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 14px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: var(--shadow-lg);
+      animation: slideIn 0.2s ease;
+    }
+
+    .toast-matcha { background: var(--matcha-dark); }
+    .toast-coral { background: var(--coral-dark); }
+    .toast-lavender { background: var(--lavender-dark); }
+    .toast-ink { background: var(--ink); }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* AI Output Formatting */
+    .ai-output {
+      background: var(--cream);
+      border: 1.5px solid var(--cream-dark);
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* Charts */
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast Notification Stack -->
+  <div id="toast-container"></div>
+
+  <div class="app-shell">
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="sidebar">
+      <div class="brand-card" id="sidebar-brand-click" title="Click Mochi for a motivational voice tip!">
+        <svg width="46" height="46" viewBox="0 0 100 100" aria-label="Mochi the Owl">
+          <circle cx="50" cy="50" r="46" fill="#4CAF7C" />
+          <ellipse cx="50" cy="57" rx="30" ry="29" fill="#8B7CFF" />
+          <ellipse cx="50" cy="64" rx="20" ry="19" fill="#FFFBF5" />
+          <circle cx="38" cy="46" r="10" fill="#FFFFFF" />
+          <circle cx="62" cy="46" r="10" fill="#FFFFFF" />
+          <circle cx="40" cy="46" r="5" fill="#2D3142" />
+          <circle cx="60" cy="46" r="5" fill="#2D3142" />
+          <polygon points="46,52 54,52 50,59" fill="#FFD166" />
+        </svg>
+        <div>
+          <div class="brand-title">FluencyBloom</div>
+          <div class="brand-sub">30-Day Native Studio</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main Navigation">
+        <button class="nav-btn active" data-tab="sprint"><span class="nav-icon">🌱</span>30-Day Sprint</button>
+        <button class="nav-btn" data-tab="speak"><span class="nav-icon">🎙️</span>Speak Lab</button>
+        <button class="nav-btn" data-tab="tutor"><span class="nav-icon">🤖</span>AI Tutor</button>
+        <button class="nav-btn" data-tab="skills"><span class="nav-icon">📚</span>4-Skills Gym</button>
+        <button class="nav-btn" data-tab="play"><span class="nav-icon">🎮</span>Play &amp; Learn</button>
+        <button class="nav-btn" data-tab="coach"><span class="nav-icon">📈</span>AI Coach</button>
+      </nav>
+
+      <div class="sidebar-mochi" id="mochi-card">
+        <div style="font-size: 26px;">🦉✨</div>
+        <div class="mochi-bubble" id="mochi-tip">Tap Mochi for a quick native-brain tip!</div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT COLUMN ==================== -->
+    <div class="main-col">
+      <!-- TOP HEADER BAR -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 class="page-title" id="header-title">30-Day Sprint</h1>
+          <span class="pill-badge pill-matcha">B2 → C1+</span>
+          <span class="pill-badge pill-lavender">v2.1 PWA</span>
+        </div>
+
+        <div class="header-controls">
+          <!-- Study Timer -->
+          <div class="ctrl-pill">
+            <span>⏱️</span>
+            <span id="global-timer-display" style="font-variant-numeric: tabular-nums;">00:00</span>
+            <button id="global-timer-btn" class="ctrl-pill-btn btn-matcha">Start</button>
+          </div>
+
+          <!-- Immersion Toggle -->
+          <button id="immersion-btn" class="ctrl-pill" title="Toggle Vietnamese tips vs 100% English Immersion">
+            🌐 <span id="immersion-label">EN + VI Tips</span>
+          </button>
+
+          <!-- Voice Selector + Test + Stop -->
+          <div class="ctrl-pill">
+            <select id="voice-mode-select" aria-label="Voice Engine">
+              <option value="browser">⚡ Browser Voice</option>
+              <option value="ai">✨ AI Voice</option>
+            </select>
+            <button id="btn-test-audio" class="ctrl-pill-btn btn-outline">🔊 Test</button>
+            <button id="btn-stop-audio" class="ctrl-pill-btn btn-coral hidden">⏹ Stop</button>
+          </div>
+
+          <!-- Cloud & AI Settings -->
+          <button id="btn-open-settings" class="ctrl-pill">
+            <span id="header-sync-dot" class="status-dot"></span>
+            <span id="header-sync-text">Cloud &amp; AI</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN VIEWS CONTAINER -->
+      <main class="content-wrap">
+        <!-- ===============================================================
+             TAB 1: 30-DAY SPRINT
+             =============================================================== -->
+        <section id="tab-sprint" class="stack">
+          <div class="grid grid-4">
+            <div class="kpi-card">
+              <div class="kpi-label">Current Sprint Day</div>
+              <div class="kpi-value" id="kpi-day">Day 1 / 30</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Daily Streak</div>
+              <div class="kpi-value" id="kpi-streak">🔥 1 day</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Active Chunks</div>
+              <div class="kpi-value" id="kpi-chunks">3</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Study Time</div>
+              <div class="kpi-value" id="kpi-minutes">0 min</div>
+            </div>
+          </div>
+
+          <div class="card stack">
+            <div class="between">
+              <div>
+                <div class="card-title">🗓️ 30-Day Native Brain Rewiring Map</div>
+                <p class="muted vi-tip">4 giai đoạn khoa học: Tuần 1 (Cắt dịch từng từ) → Tuần 2 (Tốc độ &amp; Ngữ điệu) → Tuần 3 (4 kỹ năng) → Tuần 4 (IELTS &amp; Phỏng vấn).</p>
+              </div>
+              <span class="pill-badge pill-butter" id="phase-badge">Phase 1: De-Translating</span>
+            </div>
+            <div class="day-grid" id="day-grid"></div>
+          </div>
+
+          <div class="card stack">
+            <div class="between">
+              <div>
+                <div class="card-title" id="selected-day-title">Day 1: Breaking Word-by-Word Translation</div>
+                <p class="muted" id="selected-day-focus">Focus: Replace Vietnamese literal translation with high-frequency native chunks.</p>
+              </div>
+              <span class="pill-badge pill-matcha" id="day-progress-pill">0 / 6 Done</span>
+            </div>
+            <div class="stack" id="mission-list"></div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 2: SPEAK LAB (4-3-2, RECORDING, ANALYZER, BRAZIL TONES)
+             =============================================================== -->
+        <section id="tab-speak" class="stack hidden">
+          <div class="grid grid-2">
+            <!-- Nation's 4-3-2 Timer & Topic -->
+            <div class="card stack">
+              <div class="between">
+                <div class="card-title">⏱️ Nation's 4-3-2 Fluency Drill</div>
+                <div class="row">
+                  <button class="btn btn-sm btn-matcha" id="mode-sprint-btn">Sprint (2-1.5-1m)</button>
+                  <button class="btn btn-sm btn-outline" id="mode-full-btn">Full (4-3-2m)</button>
+                </div>
+              </div>
+              <p class="muted vi-tip">Nói cùng 1 chủ đề 3 lần liên tiếp với thời gian rút ngắn dần. Cấm dừng lại sửa lỗi khi đang nói!</p>
+
+              <div class="card-soft stack" style="gap:10px;">
+                <div class="between">
+                  <span class="pill-badge pill-lavender" id="speak-topic-cat">IELTS / Interview</span>
+                  <button class="btn btn-sm btn-outline" id="btn-new-topic">🎲 New Topic</button>
+                </div>
+                <div id="speak-topic-text" style="font-weight:700; font-size:15px;">Describe a skill you learned outside school that changed the way you think.</div>
+              </div>
+
+              <div class="big-timer" id="drill-timer-display">02:00</div>
+              <div class="row" style="justify-content:center;">
+                <span class="pill-badge pill-butter" id="drill-round-label">Round 1 of 3</span>
+              </div>
+              <div class="row" style="justify-content:center;">
+                <button class="btn btn-matcha" id="btn-drill-start">▶ Start Round</button>
+                <button class="btn btn-outline" id="btn-drill-next">⏭ Next Round</button>
+                <button class="btn btn-outline" id="btn-drill-reset">↺ Reset</button>
+              </div>
+            </div>
+
+            <!-- Self-Recording Loop & Live Transcript -->
+            <div class="card stack">
+              <div class="between">
+                <div class="card-title">🎙️ Self-Recording &amp; Live Transcript</div>
+                <span class="pill-badge pill-coral hidden" id="rec-badge">● Recording</span>
+              </div>
+              <div class="row">
+                <button class="btn btn-coral" id="btn-rec-start">🎙️ Record &amp; Transcribe</button>
+                <button class="btn btn-ink hidden" id="btn-rec-stop">⏹ Stop Recording</button>
+              </div>
+              <audio id="rec-audio-player" controls class="hidden" style="width:100%;"></audio>
+              <textarea id="speak-transcript" rows="5" placeholder="Speak into your mic or paste your spoken transcript here for scientific fluency analysis..."></textarea>
+              <div class="row">
+                <button class="btn btn-matcha" id="btn-analyze-fluency">📊 Analyze Fluency</button>
+                <button class="btn btn-lavender" id="btn-ai-professor">✨ AI Professor Feedback</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scientific Fluency Analyzer Results -->
+          <div class="card stack" id="fluency-results-card">
+            <div class="between">
+              <div class="card-title">🔬 Scientific Fluency Analyzer (Target: 162–230 syl/min)</div>
+              <span class="pill-badge pill-matcha" id="ordinate-badge">Ordinate Level: — / 5</span>
+            </div>
+            <div class="grid grid-4">
+              <div class="card-soft">
+                <div class="kpi-label">Speech Rate</div>
+                <div class="kpi-value" style="font-size:21px;" id="m-sr">—</div>
+              </div>
+              <div class="card-soft">
+                <div class="kpi-label">Pause / Filler Rate</div>
+                <div class="kpi-value" style="font-size:21px;" id="m-pr">—</div>
+              </div>
+              <div class="card-soft">
+                <div class="kpi-label">Disfluent Syllables</div>
+                <div class="kpi-value" style="font-size:21px;" id="m-ds">—</div>
+              </div>
+              <div class="card-soft">
+                <div class="kpi-label">Mean Length of Runs</div>
+                <div class="kpi-value" style="font-size:21px;" id="m-mlr">—</div>
+              </div>
+            </div>
+            <div id="ai-professor-output" class="ai-output hidden"></div>
+          </div>
+
+          <!-- David Brazil Tone Unit Studio -->
+          <div class="card stack">
+            <div>
+              <div class="card-title">🎵 David Brazil Discourse Intonation &amp; Tone Unit Studio</div>
+              <p class="muted vi-tip">Người Việt hay nói giọng ngang (→ Level tone). Hãy dùng Proclaiming (↘) cho thông tin MỚI và Referring (↘↗) cho thông tin CHUNG đã biết.</p>
+            </div>
+            <div class="grid grid-3" id="tone-studio-grid"></div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 3: AI TUTOR (4 PERSONAS + VOICE + GRADING)
+             =============================================================== -->
+        <section id="tab-tutor" class="stack hidden">
+          <div class="subtab-bar" id="persona-bar">
+            <button class="subtab-btn active" data-persona="interview">🎓 Admissions Interview</button>
+            <button class="subtab-btn" data-persona="ielts">📝 IELTS Examiner</button>
+            <button class="subtab-btn" data-persona="friend">☕ Native Friend</button>
+            <button class="subtab-btn" data-persona="feynman">🧠 Feynman Teach-Me</button>
+          </div>
+
+          <div class="card stack">
+            <div class="between">
+              <div>
+                <div class="card-title" id="tutor-persona-title">🎓 University Admissions Interviewer</div>
+                <p class="muted" id="tutor-persona-desc">Practice sharp, authentic answers about your goals, projects, and intellectual curiosity.</p>
+              </div>
+              <div class="row">
+                <label class="row" style="font-size:12px; font-weight:700; gap:6px; cursor:pointer;">
+                  <input type="checkbox" id="tutor-autoread" checked style="width:auto;" /> Auto-read AI
+                </label>
+                <button class="btn btn-sm btn-butter hidden" id="btn-ielts-prep">⏱️ 1-Min Prep</button>
+                <button class="btn btn-sm btn-lavender" id="btn-grade-session">📋 Grade Full Session</button>
+                <button class="btn btn-sm btn-outline" id="btn-clear-chat">Clear</button>
+              </div>
+            </div>
+
+            <div class="chat-box" id="tutor-chat-box"></div>
+
+            <div class="row">
+              <button class="btn btn-coral" id="btn-tutor-mic" title="Speak your reply">🎙️ Speak</button>
+              <input id="tutor-input" type="text" placeholder="Type or speak your English response..." style="flex:1;" />
+              <button class="btn btn-matcha" id="btn-tutor-send">Send ➤</button>
+            </div>
+
+            <div id="tutor-grade-output" class="ai-output hidden"></div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 4: 4-SKILLS GYM
+             =============================================================== -->
+        <section id="tab-skills" class="stack hidden">
+          <div class="subtab-bar" id="skills-subtab-bar">
+            <button class="subtab-btn active" data-sub="detox">✨ Vietlish Detox</button>
+            <button class="subtab-btn" data-sub="notebook">📔 Chunk Notebook</button>
+            <button class="subtab-btn" data-sub="miner">🎧 Listen &amp; Read Miner</button>
+            <button class="subtab-btn" data-sub="writing">✍️ 5-Min Rapid Writing</button>
+          </div>
+
+          <!-- Sub 1: Vietlish Detox -->
+          <div id="sub-detox" class="card stack">
+            <div>
+              <div class="card-title">✨ Vietlish Detoxifier (3 Native Registers)</div>
+              <p class="muted vi-tip">Nhập câu tiếng Anh bạn hay dịch word-by-word từ tiếng Việt. AI sẽ chuyển sang 3 sắc thái: Casual, Interview và IELTS C1.</p>
+            </div>
+            <textarea id="detox-input" rows="3" placeholder="e.g., I very like drinking coffee because it helps me open my mind and work more effective."></textarea>
+            <div class="row">
+              <button class="btn btn-matcha" id="btn-run-detox">✨ Detox to Native English</button>
+            </div>
+            <div id="detox-results" class="grid grid-3 hidden"></div>
+          </div>
+
+          <!-- Sub 2: Active Chunk Notebook -->
+          <div id="sub-notebook" class="grid grid-2 hidden">
+            <div class="card stack">
+              <div class="card-title">➕ Add Active Chunk</div>
+              <input id="chunk-phrase" type="text" placeholder="Chunk (e.g., off the top of my head)" />
+              <input id="chunk-meaning" type="text" placeholder="Meaning / Nuance (e.g., without thinking deeply)" />
+              <textarea id="chunk-example" rows="3" placeholder="Full natural example sentence..."></textarea>
+              <div class="row">
+                <select id="chunk-tag" style="flex:1;">
+                  <option value="Daily">Daily</option>
+                  <option value="Interview">Interview</option>
+                  <option value="IELTS">IELTS</option>
+                </select>
+                <input id="chunk-day" type="text" value="Day 1" style="width:110px;" />
+              </div>
+              <button class="btn btn-matcha" id="btn-add-chunk">💾 Save to Notebook</button>
+            </div>
+
+            <div class="card stack">
+              <div class="between">
+                <div class="card-title">📔 My Active Chunks (<span id="chunk-count">0</span>)</div>
+                <div class="row">
+                  <select id="chunk-filter" style="width:auto; padding:6px 10px; font-size:12px;">
+                    <option value="All">All Tags</option>
+                    <option value="Daily">Daily</option>
+                    <option value="Interview">Interview</option>
+                    <option value="IELTS">IELTS</option>
+                  </select>
+                  <button class="btn btn-sm btn-coral" id="btn-start-recall">⚡ 10s Recall Drill</button>
+                </div>
+              </div>
+              <div id="recall-box" class="card-soft stack hidden" style="border-color:var(--coral); background:var(--coral-soft);">
+                <div class="between">
+                  <span class="pill-badge pill-coral">⚡ Say a full sentence out loud!</span>
+                  <strong id="recall-countdown" style="font-size:20px; color:var(--coral-dark);">10s</strong>
+                </div>
+                <div id="recall-prompt" style="font-family:var(--font-display); font-size:22px; font-weight:900;"></div>
+                <div id="recall-hint" class="muted"></div>
+                <div class="row">
+                  <button class="btn btn-sm btn-matcha" id="btn-recall-next">Next Chunk ➤</button>
+                  <button class="btn btn-sm btn-outline" id="btn-recall-stop">Stop</button>
+                </div>
+              </div>
+              <div id="chunk-list" class="stack" style="max-height:420px; overflow-y:auto;"></div>
+            </div>
+          </div>
+
+          <!-- Sub 3: Listen & Read Miner -->
+          <div id="sub-miner" class="card stack hidden">
+            <div class="between">
+              <div>
+                <div class="card-title">🎧 Listen &amp; Read Chunk Miner</div>
+                <p class="muted vi-tip">Bấm vào bất kỳ cụm từ màu tím nào trong đoạn văn để nghe phát âm và lưu 1 chạm vào sổ Chunk Notebook.</p>
+              </div>
+              <select id="miner-select" style="width:auto;"></select>
+            </div>
+            <div class="row">
+              <button class="btn btn-sm btn-matcha" id="btn-miner-listen">🔊 Listen Full Passage</button>
+            </div>
+            <div id="miner-passage" class="card-soft" style="font-size:15px; line-height:1.9;"></div>
+            <div id="miner-selected-bar" class="card-soft between hidden" style="background:var(--lavender-soft); border-color:var(--lavender);">
+              <div>
+                <strong id="miner-sel-phrase"></strong>
+                <div class="muted" id="miner-sel-meaning"></div>
+              </div>
+              <div class="row">
+                <button class="btn btn-sm btn-outline" id="btn-miner-speak-sel">🔊 Listen</button>
+                <button class="btn btn-sm btn-lavender" id="btn-miner-save-sel">➕ Save Chunk</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub 4: 5-Minute Rapid Writing Clinic -->
+          <div id="sub-writing" class="card stack hidden">
+            <div class="between">
+              <div>
+                <div class="card-title">✍️ 5-Minute Rapid Writing Clinic</div>
+                <p class="muted vi-tip">Viết liên tục 5 phút không dừng, không tra từ điển để rèn dòng tư duy tiếng Anh trực tiếp.</p>
+              </div>
+              <div class="row">
+                <span class="pill-badge pill-butter" id="writing-timer">05:00</span>
+                <button class="btn btn-sm btn-matcha" id="btn-writing-start">▶ Start 5m</button>
+                <button class="btn btn-sm btn-outline" id="btn-writing-prompt">🎲 Prompt</button>
+              </div>
+            </div>
+            <div class="card-soft" id="writing-prompt-text" style="font-weight:700;">Do you think AI will make human creativity more valuable or less valuable in the next decade?</div>
+            <textarea id="writing-area" rows="7" placeholder="Start writing nonstop in English..."></textarea>
+            <div class="between">
+              <span class="muted" id="writing-word-count">0 words</span>
+              <button class="btn btn-lavender" id="btn-writing-critique">✨ AI Rewrite &amp; Critique</button>
+            </div>
+            <div id="writing-feedback" class="ai-output hidden"></div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 5: PLAY & LEARN (3 FLUENCY GAMES)
+             =============================================================== -->
+        <section id="tab-play" class="stack hidden">
+          <div class="subtab-bar" id="game-subtab-bar">
+            <button class="subtab-btn active" data-game="taboo">🔥 Taboo Blitz</button>
+            <button class="subtab-btn" data-game="quiz">⚔️ Vietlish vs. Native</button>
+            <button class="subtab-btn" data-game="tone">🎵 Tone Detective</button>
+          </div>
+
+          <!-- Game 1: Taboo Blitz -->
+          <div id="game-taboo" class="card stack">
+            <div class="between">
+              <div>
+                <div class="card-title">🔥 Taboo Blitz (Paraphrase Under Pressure)</div>
+                <p class="muted vi-tip">Mô tả từ mục tiêu bằng tiếng Anh trong 30 giây MÀ KHÔNG DÙNG các từ cấm!</p>
+              </div>
+              <div class="row">
+                <span class="pill-badge pill-butter" id="taboo-timer">30s</span>
+                <span class="pill-badge pill-matcha" id="taboo-score">Score: 0</span>
+              </div>
+            </div>
+            <div class="card-soft stack" style="text-align:center; padding:24px;">
+              <div style="font-size:12px; font-weight:800; color:var(--ink-muted);">TARGET WORD</div>
+              <div id="taboo-word" style="font-family:var(--font-display); font-size:32px; font-weight:900; color:var(--matcha-dark);">PROCRASTINATION</div>
+              <div style="font-size:12px; font-weight:800; color:var(--coral-dark); margin-top:6px;">FORBIDDEN WORDS</div>
+              <div class="row" id="taboo-forbidden" style="justify-content:center;"></div>
+            </div>
+            <div class="row" style="justify-content:center;">
+              <button class="btn btn-matcha" id="btn-taboo-start">▶ Start 30s Round</button>
+              <button class="btn btn-lavender" id="btn-taboo-got">✅ Got It (+1)</button>
+              <button class="btn btn-outline" id="btn-taboo-skip">⏭ Skip</button>
+            </div>
+          </div>
+
+          <!-- Game 2: Vietlish vs. Native Quiz -->
+          <div id="game-quiz" class="card stack hidden">
+            <div class="between">
+              <div class="card-title">⚔️ Vietlish vs. Native Quiz</div>
+              <span class="pill-badge pill-matcha" id="quiz-score">Score: 0</span>
+            </div>
+            <div id="quiz-question" style="font-size:16px; font-weight:700;"></div>
+            <div class="stack" id="quiz-options"></div>
+            <div id="quiz-explain" class="card-soft hidden"></div>
+            <div>
+              <button class="btn btn-matcha" id="btn-quiz-next">Next Question ➤</button>
+            </div>
+          </div>
+
+          <!-- Game 3: Tone Detective -->
+          <div id="game-tone" class="card stack hidden">
+            <div class="between">
+              <div class="card-title">🎵 Tone Detective (David Brazil)</div>
+              <span class="pill-badge pill-lavender" id="tone-score">Score: 0</span>
+            </div>
+            <div class="card-soft stack">
+              <div id="tone-q-context" class="muted"></div>
+              <div id="tone-q-sentence" style="font-size:19px; font-weight:800;"></div>
+              <div>
+                <button class="btn btn-sm btn-matcha" id="btn-tone-play">🔊 Listen Utterance</button>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn btn-outline" style="flex:1;" id="btn-tone-proclaim">↘ Proclaiming (New Info)</button>
+              <button class="btn btn-outline" style="flex:1;" id="btn-tone-refer">↘↗ Referring (Shared Info)</button>
+            </div>
+            <div id="tone-explain" class="card-soft hidden"></div>
+            <div>
+              <button class="btn btn-lavender" id="btn-tone-next">Next Case ➤</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 6: AI COACH (CHARTS + ADAPTIVE PLAN)
+             =============================================================== -->
+        <section id="tab-coach" class="stack hidden">
+          <div class="grid grid-4">
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Speech Rate</div>
+              <div class="kpi-value" id="coach-avg-sr">0 syl/m</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Latest Ordinate</div>
+              <div class="kpi-value" id="coach-ordinate">— / 5</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Speaking Drills</div>
+              <div class="kpi-value" id="coach-sessions">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Missions Done</div>
+              <div class="kpi-value" id="coach-missions">0 / 180</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card stack">
+              <div class="card-title">📈 Speech Rate Progress (Target 162–230)</div>
+              <div class="chart-wrap" id="chart-sr"></div>
+            </div>
+            <div class="card stack">
+              <div class="card-title">📊 Daily Study Activity (Minutes)</div>
+              <div class="chart-wrap" id="chart-time"></div>
+            </div>
+          </div>
+
+          <div class="card stack">
+            <div class="between">
+              <div>
+                <div class="card-title">🧠 AI Adaptive Study Coach</div>
+                <p class="muted">Analyzes your Fluency Lab scores, Chunk Notebook, and weak spots to build your next targeted sprint.</p>
+              </div>
+              <button class="btn btn-lavender" id="btn-gen-plan">✨ Generate Adaptive AI Plan</button>
+            </div>
+            <div id="adaptive-plan-output" class="ai-output">Click "Generate Adaptive AI Plan" after completing a speaking drill or adding chunks to get a personalized coaching prescription.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button class="mob-btn active" data-tab="sprint"><span class="mob-ico">🌱</span>Sprint</button>
+    <button class="mob-btn" data-tab="speak"><span class="mob-ico">🎙️</span>Speak</button>
+    <button class="mob-btn" data-tab="tutor"><span class="mob-ico">🤖</span>Tutor</button>
+    <button class="mob-btn" data-tab="skills"><span class="mob-ico">📚</span>Skills</button>
+    <button class="mob-btn" data-tab="play"><span class="mob-ico">🎮</span>Play</button>
+    <button class="mob-btn" data-tab="coach"><span class="mob-ico">📈</span>Coach</button>
+  </nav>
+
+  <!-- ==================== CLOUD & PERSONAL AI SETTINGS MODAL (HIDDEN BY DEFAULT) ==================== -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="between">
+        <div>
+          <div class="card-title">⚙️ Cloud Sync &amp; Personal AI Setup</div>
+          <p class="muted" style="font-size:12px;">Stored locally on your device only. Safe for GitHub Pages.</p>
+        </div>
+        <button id="btn-close-settings" class="btn btn-sm btn-outline">✕</button>
+      </div>
+
+      <!-- 1. Personal Gemini AI -->
+      <div class="card-soft stack" style="gap:10px; background:var(--lavender-soft); border-color:rgba(139,124,255,0.3);">
+        <div class="between">
+          <strong style="color:var(--lavender-dark);">✨ 1. Personal Gemini API Key</strong>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="font-size:12px; font-weight:700; color:var(--lavender-dark);">Get Free Key ↗</a>
+        </div>
+        <div class="row">
+          <input id="cfg-api-key" type="password" placeholder="AIzaSy... (Leave blank inside Gemini Canvas)" style="flex:1;" />
+          <button id="btn-toggle-key" class="btn btn-sm btn-outline">👁️</button>
+        </div>
+        <div class="row">
+          <select id="cfg-model" style="flex:1;">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro (Deep Analysis)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash (Backup)</option>
+          </select>
+          <button id="btn-test-ai" class="btn btn-sm btn-lavender">Test AI</button>
+        </div>
+      </div>
+
+      <!-- 2. Firebase RTDB REST Sync -->
+      <div class="card-soft stack" style="gap:10px; background:var(--matcha-soft); border-color:rgba(76,175,124,0.35);">
+        <div class="between">
+          <strong style="color:var(--matcha-dark);">☁️ 2. Firebase Realtime Database Sync</strong>
+          <span id="modal-sync-status" class="pill-badge pill-butter">Local Only</span>
+        </div>
+        <input id="cfg-fb-url" type="url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" />
+        <input id="cfg-sync-id" type="text" placeholder="Personal Sync Code (e.g., my-fluency-2026)" />
+        <div class="row">
+          <button id="btn-save-cfg" class="btn btn-sm btn-matcha" style="flex:1;">💾 Save &amp; Connect</button>
+          <button id="btn-sync-now" class="btn btn-sm btn-outline">☁️ Sync Now</button>
+          <button id="btn-test-cloud" class="btn btn-sm btn-outline">Test Connection</button>
+        </div>
+      </div>
+
+      <!-- 3. Quick Setup Transfer -->
+      <div class="card-soft stack" style="gap:8px;">
+        <strong style="font-size:13px;">⚡ 3. Quick 2-Second Setup Transfer (iPhone / iPad / Tablet)</strong>
+        <div class="row">
+          <button id="btn-copy-setup" class="btn btn-sm btn-ink" style="flex:1;">📋 Copy Setup String</button>
+          <button id="btn-show-paste" class="btn btn-sm btn-outline" style="flex:1;">📥 Import Setup String</button>
+        </div>
+        <div id="paste-setup-row" class="row hidden">
+          <input id="cfg-paste-input" type="text" placeholder="Paste base64 setup string..." style="flex:1;" />
+          <button id="btn-apply-setup" class="btn btn-sm btn-lavender">Apply</button>
+        </div>
+      </div>
+
+      <!-- 4. Backup & Maintenance -->
+      <div class="stack" style="gap:8px;">
+        <div class="row">
+          <button id="btn-export-json" class="btn btn-sm btn-outline" style="flex:1;">⬇ Export JSON</button>
+          <label class="btn btn-sm btn-outline" style="flex:1; cursor:pointer;">
+            ⬆ Import JSON
+            <input id="file-import-json" type="file" accept=".json" class="hidden" />
+          </label>
+          <button id="btn-check-updates" class="btn btn-sm btn-butter" style="flex:1;">🔄 Check Updates</button>
+        </div>
+        <button id="btn-open-reset" class="btn btn-sm btn-coral" style="width:100%;">🔄 Reset Memory to Day 1</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESET CONFIRMATION MODAL (HIDDEN BY DEFAULT) ==================== -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="card-title">⚠️ Reset All Progress to Day 1?</div>
+      <p class="muted">This will clear your completed missions, study minutes, and speaking history (your API key and Cloud URL will stay saved).</p>
+      <div class="row" style="justify-content:flex-end;">
+        <button id="btn-cancel-reset" class="btn btn-sm btn-outline">Cancel</button>
+        <button id="btn-confirm-reset" class="btn btn-sm btn-coral">Yes, Reset to Day 1</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===================================================================
+         1. CONSTANTS, STORAGE & INITIAL STATE
+         =================================================================== */
+      const LS_STATE_KEY = 'fluencybloom_v21_state';
+      const LS_CONFIG_KEY = 'fluencybloom_v21_config';
+
+      const userConfig = {
+        apiKey: '',
+        model: 'gemini-2.5-flash',
+        firebaseUrl: '',
+        syncCode: ''
+      };
+
+      function createFreshState() {
+        return {
+          updatedAt: Date.now(),
+          currentDay: 1,
+          streak: 1,
+          totalMinutes: 0,
+          dailyMinutes: [0, 0, 0, 0, 0, 0, 0],
+          completedMissions: {},
+          speakingSessions: [],
+          chunks: [
+            {
+              id: 'c1',
+              phrase: 'off the top of my head',
+              meaning: 'from memory without thinking deeply (great anti-filler bridge)',
+              example: 'Off the top of my head, I would say time management is my biggest strength.',
+              tag: 'Interview',
+              day: 'Day 1'
+            },
+            {
+              id: 'c2',
+              phrase: 'strike a balance between',
+              meaning: 'manage two competing priorities effectively',
+              example: 'It is hard to strike a balance between academic rigor and mental well-being.',
+              tag: 'IELTS',
+              day: 'Day 1'
+            },
+            {
+              id: 'c3',
+              phrase: 'wrap my head around',
+              meaning: 'finally understand something complex',
+              example: 'At first, I could not wrap my head around English intonation patterns.',
+              tag: 'Daily',
+              day: 'Day 1'
+            }
+          ],
+          gameScores: { taboo: 0, quiz: 0, tone: 0 },
+          adaptivePlan: ''
+        };
+      }
+
+      let appState = createFreshState();
+      let immersionOnly = false;
+      let syncTimer = null;
+
+      function loadConfig() {
+        try {
+          const raw = localStorage.getItem(LS_CONFIG_KEY);
+          if (raw) Object.assign(userConfig, JSON.parse(raw));
+        } catch (e) {}
+      }
+
+      function saveConfig() {
+        try { localStorage.setItem(LS_CONFIG_KEY, JSON.stringify(userConfig)); } catch (e) {}
+      }
+
+      function loadLocalState() {
+        try {
+          const raw = localStorage.getItem(LS_STATE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            appState = Object.assign(createFreshState(), parsed);
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        appState.updatedAt = Date.now();
+        try { localStorage.setItem(LS_STATE_KEY, JSON.stringify(appState)); } catch (e) {}
+        if (getCloudEndpoint()) {
+          clearTimeout(syncTimer);
+          syncTimer = setTimeout(() => pushCloud(true), 700);
+        }
+      }
+
+      /* ===================================================================
+         2. TOASTS & DYNAMIC PWA ICON / MANIFEST
+         =================================================================== */
+      function showToast(msg, type = 'matcha') {
+        const box = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = `toast toast-${type}`;
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 220);
+        }, 3200);
+      }
+
+      function initPWA() {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 512; c.height = 512;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#FFFBF5';
+          ctx.fillRect(0, 0, 512, 512);
+          const g = ctx.createLinearGradient(0, 0, 512, 512);
+          g.addColorStop(0, '#4CAF7C');
+          g.addColorStop(1, '#8B7CFF');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(256, 256, 215, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#8B7CFF';
+          ctx.beginPath(); ctx.ellipse(256, 285, 130, 125, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFBF5';
+          ctx.beginPath(); ctx.ellipse(256, 315, 86, 80, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.arc(206, 235, 42, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(306, 235, 42, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#2D3142';
+          ctx.beginPath(); ctx.arc(212, 235, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(300, 235, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFD166';
+          ctx.beginPath(); ctx.moveTo(238, 258); ctx.lineTo(274, 258); ctx.lineTo(256, 288); ctx.closePath(); ctx.fill();
+
+          const iconUrl = c.toDataURL('image/png');
+          const appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          appleLink.href = iconUrl;
+          document.head.appendChild(appleLink);
+
+          const manifest = {
+            name: 'FluencyBloom — 30-Day Native Studio',
+            short_name: 'FluencyBloom',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#FFFBF5',
+            theme_color: '#FFFBF5',
+            icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+          };
+          const mLink = document.createElement('link');
+          mLink.rel = 'manifest';
+          mLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/json' }));
+          document.head.appendChild(mLink);
+        } catch (e) {}
+      }
+
+      /* ===================================================================
+         3. FIREBASE RTDB REST CLOUD SYNC
+         =================================================================== */
+      function cleanUrl(u) { return String(u || '').trim().replace(/\/+$/, ''); }
+      function cleanCode(c) { return String(c || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 48); }
+
+      function getCloudEndpoint() {
+        const u = cleanUrl(userConfig.firebaseUrl);
+        const c = cleanCode(userConfig.syncCode);
+        if (!u || !c) return null;
+        return `${u}/fluencybloom/${c}.json`;
+      }
+
+      function setSyncStatus(mode, text) {
+        const dot = document.getElementById('header-sync-dot');
+        const hTxt = document.getElementById('header-sync-text');
+        const mStat = document.getElementById('modal-sync-status');
+        dot.className = `status-dot ${mode}`;
+        hTxt.textContent = text;
+        if (mStat) mStat.textContent = text;
+      }
+
+      async function pullCloud(silent = true) {
+        const ep = getCloudEndpoint();
+        if (!ep) return false;
+        try {
+          setSyncStatus('syncing', 'Syncing...');
+          const res = await fetch(ep, { method: 'GET', cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const remote = await res.json();
+          const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          if (remote && typeof remote === 'object' && (remote.updatedAt || 0) > (appState.updatedAt || 0)) {
+            appState = Object.assign(createFreshState(), remote);
+            localStorage.setItem(LS_STATE_KEY, JSON.stringify(appState));
+            renderAll();
+            if (!silent) showToast('☁️ Loaded latest progress from Cloud!', 'matcha');
+          } else if (!remote) {
+            await pushCloud(true);
+          }
+          setSyncStatus('synced', `Synced ${t}`);
+          return true;
+        } catch (err) {
+          setSyncStatus('error', 'Cloud Error');
+          if (!silent) showToast('⚠️ Cloud connection failed. Check Firebase URL & Test Mode rules.', 'coral');
+          return false;
+        }
+      }
+
+      async function pushCloud(silent = true) {
+        const ep = getCloudEndpoint();
+        if (!ep) return false;
+        try {
+          setSyncStatus('syncing', 'Syncing...');
+          const res = await fetch(ep, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(appState)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          setSyncStatus('synced', `Synced ${t}`);
+          if (!silent) showToast('☁️ Progress uploaded to Cloud!', 'matcha');
+          return true;
+        } catch (err) {
+          setSyncStatus('error', 'Sync Failed');
+          if (!silent) showToast('⚠️ Cloud upload failed. Saved locally.', 'coral');
+          return false;
+        }
+      }
+
+      /* ===================================================================
+         4. GEMINI AI ENGINE (PERSONAL API KEY OR CANVAS RUNTIME)
+         =================================================================== */
+      async function callGemini(prompt, systemInstruction = '') {
+        const apiKey = (userConfig.apiKey || '').trim();
+        const models = Array.from(new Set([userConfig.model || 'gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-preview-09-2025']));
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {})
+        };
+
+        let lastErr = null;
+        for (const model of models) {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              const res = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              if (!res.ok) {
+                if (res.status === 404) break;
+                if (res.status === 400 || res.status === 403) {
+                  throw new Error('Missing or invalid Gemini API Key. Click "Cloud & AI" to add yours.');
+                }
+                throw new Error(`HTTP ${res.status}`);
+              }
+              const data = await res.json();
+              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (text) return text;
+              throw new Error('Empty AI response');
+            } catch (err) {
+              lastErr = err;
+              await new Promise(r => setTimeout(r, 600 * (attempt + 1)));
+            }
+          }
+        }
+        throw lastErr || new Error('AI unavailable');
+      }
+
+      /* ===================================================================
+         5. BULLETPROOF VOICE ENGINE (BROWSER TTS + GEMINI TTS + EVENT DELEGATION)
+         =================================================================== */
+      const VoiceEngine = {
+        audioEl: new Audio(),
+        cache: new Map(),
+
+        setStopVisible(show) {
+          document.getElementById('btn-stop-audio').classList.toggle('hidden', !show);
+        },
+
+        stop() {
+          try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+          try { this.audioEl.pause(); this.audioEl.currentTime = 0; } catch (e) {}
+          this.setStopVisible(false);
+        },
+
+        speak(text) {
+          const clean = String(text || '').trim();
+          if (!clean) return;
+          this.stop();
+          const mode = document.getElementById('voice-mode-select').value;
+          if (mode === 'ai') {
+            this.speakGeminiTTS(clean);
+          } else {
+            this.speakBrowser(clean);
+          }
+        },
+
+        speakBrowser(text) {
+          if (!('speechSynthesis' in window)) {
+            this.speakGeminiTTS(text);
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            setTimeout(() => {
+              const utter = new SpeechSynthesisUtterance(text);
+              const voices = window.speechSynthesis.getVoices();
+              const enVoice = voices.find(v => /en-US/i.test(v.lang) && /Google|Samantha|Natural/i.test(v.name))
+                || voices.find(v => /^en/i.test(v.lang));
+              if (enVoice) utter.voice = enVoice;
+              utter.lang = 'en-US';
+              utter.rate = 0.96;
+              utter.onstart = () => this.setStopVisible(true);
+              utter.onend = () => this.setStopVisible(false);
+              utter.onerror = () => {
+                this.setStopVisible(false);
+                showToast('⚠️ Browser voice blocked. Turn off iPhone Silent Mode or switch to AI Voice.', 'coral');
+              };
+              window.speechSynthesis.speak(utter);
+            }, 60);
+          } catch (e) {
+            this.speakGeminiTTS(text);
+          }
+        },
+
+        async speakGeminiTTS(text) {
+          try {
+            const key = text.toLowerCase();
+            if (this.cache.has(key)) {
+              this.audioEl.src = this.cache.get(key);
+              this.setStopVisible(true);
+              this.audioEl.onended = () => this.setStopVisible(false);
+              await this.audioEl.play();
+              return;
+            }
+            const apiKey = (userConfig.apiKey || '').trim();
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: `Say naturally and clearly: ${text}` }] }],
+                generationConfig: {
+                  responseModalities: ['AUDIO'],
+                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } }
+                },
+                model: 'gemini-2.5-flash-preview-tts'
+              })
+            });
+            if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
+            const data = await res.json();
+            const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+            if (!part?.data) throw new Error('No audio data');
+            const rateMatch = (part.mimeType || '').match(/rate=(\d+)/);
+            const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+            const wavUrl = URL.createObjectURL(pcm16Base64ToWav(part.data, sampleRate));
+            this.cache.set(key, wavUrl);
+            this.audioEl.src = wavUrl;
+            this.setStopVisible(true);
+            this.audioEl.onended = () => this.setStopVisible(false);
+            await this.audioEl.play();
+          } catch (err) {
+            this.setStopVisible(false);
+            showToast('⚠️ AI Voice unavailable — falling back to Browser Voice.', 'lavender');
+            this.speakBrowser(text);
+          }
+        }
+      };
+
+      function pcm16Base64ToWav(base64, sampleRate) {
+        const bin = atob(base64);
+        const pcmBytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) pcmBytes[i] = bin.charCodeAt(i);
+        const header = new ArrayBuffer(44);
+        const view = new DataView(header);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + pcmBytes.length, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, pcmBytes.length, true);
+        return new Blob([header, pcmBytes], { type: 'audio/wav' });
+      }
+
+      // Global safe event delegation for data-speak buttons (zero apostrophe bugs)
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-speak]');
+        if (btn) {
+          VoiceEngine.speak(btn.getAttribute('data-speak'));
+        }
+      });
+
+      /* ===================================================================
+         6. TAB NAVIGATION, STUDY TIMER, IMMERSION & MOCHI MASCOT
+         =================================================================== */
+      const TAB_TITLES = {
+        sprint: '30-Day Sprint',
+        speak: 'Speak Lab',
+        tutor: 'AI Tutor',
+        skills: '4-Skills Gym',
+        play: 'Play & Learn',
+        coach: 'AI Coach'
+      };
+
+      function switchTab(tabId) {
+        Object.keys(TAB_TITLES).forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== tabId);
+        });
+        document.querySelectorAll('[data-tab]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+        });
+        document.getElementById('header-title').textContent = TAB_TITLES[tabId] || 'FluencyBloom';
+        if (tabId === 'coach') renderCoachCharts();
+      }
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      // Global Study Timer
+      let globalSec = 0;
+      let globalInterval = null;
+      document.getElementById('global-timer-btn').addEventListener('click', () => {
+        const btn = document.getElementById('global-timer-btn');
+        if (globalInterval) {
+          clearInterval(globalInterval);
+          globalInterval = null;
+          btn.textContent = 'Start';
+          btn.className = 'ctrl-pill-btn btn-matcha';
+        } else {
+          btn.textContent = 'Pause';
+          btn.className = 'ctrl-pill-btn btn-coral';
+          globalInterval = setInterval(() => {
+            globalSec++;
+            const m = String(Math.floor(globalSec / 60)).padStart(2, '0');
+            const s = String(globalSec % 60).padStart(2, '0');
+            document.getElementById('global-timer-display').textContent = `${m}:${s}`;
+            if (globalSec % 60 === 0) {
+              appState.totalMinutes++;
+              appState.dailyMinutes[6] = (appState.dailyMinutes[6] || 0) + 1;
+              saveState();
+              renderSprintKPIs();
+            }
+          }, 1000);
+        }
+      });
+
+      // Immersion Toggle
+      document.getElementById('immersion-btn').addEventListener('click', () => {
+        immersionOnly = !immersionOnly;
+        document.getElementById('immersion-label').textContent = immersionOnly ? '100% EN' : 'EN + VI Tips';
+        document.querySelectorAll('.vi-tip').forEach(el => el.classList.toggle('hidden', immersionOnly));
+        showToast(immersionOnly ? '🌐 100% English Immersion ON!' : '🌐 EN + VI Tips ON', 'lavender');
+      });
+
+      // Audio Test & Stop
+      document.getElementById('btn-test-audio').addEventListener('click', () => {
+        VoiceEngine.speak('Hello! Your FluencyBloom audio engine is working loud and clear.');
+      });
+      document.getElementById('btn-stop-audio').addEventListener('click', () => VoiceEngine.stop());
+
+      // Mochi the Owl Tips
+      const MOCHI_TIPS = [
+        'Stop translating word by word! Think in whole chunks like "off the top of my head."',
+        'Never self-correct during your 4-3-2 drill. Flow first, polish later!',
+        'Use a falling tone for new information, and a fall-rise tone for shared background.',
+        'Replace "uhm" and "err" with natural bridges like "That is a great question, let me see."',
+        'Teach a concept out loud in Feynman Mode—if you can teach it, you own it!'
+      ];
+      function triggerMochi() {
+        const tip = MOCHI_TIPS[Math.floor(Math.random() * MOCHI_TIPS.length)];
+        document.getElementById('mochi-tip').textContent = tip;
+        VoiceEngine.speak(tip);
+      }
+      document.getElementById('mochi-card').addEventListener('click', triggerMochi);
+      document.getElementById('sidebar-brand-click').addEventListener('click', triggerMochi);
+
+      /* ===================================================================
+         7. TAB 1: 30-DAY CURRICULUM
+         =================================================================== */
+      const PHASE_INFO = [
+        { name: 'Phase 1: De-Translating & Chunking', focus: 'Break Vietnamese word-by-word habits and build instant chunk bridges.' },
+        { name: 'Phase 2: Speed & Intonation Flow', focus: 'Push Speech Rate toward 162–230 syl/min with David Brazil tone units.' },
+        { name: 'Phase 3: 4-Skills Integration', focus: 'Connect Listening, Reading, Rapid Writing, and Active Recall into spoken output.' },
+        { name: 'Phase 4: IELTS & Admissions Mastery', focus: 'Perform under real interview pressure with C1+ lexical precision.' }
+      ];
+
+      const DAY_THEMES = [
+        'Breaking Word-by-Word Translation', 'Anti-Filler Verbal Bridges', 'Chunking Daily Routines', 'Self-Recording Awareness', 'Vietlish Detox Foundations', 'Paraphrasing Under Pressure', 'Week 1 Fluency Checkpoint',
+        'Nation 4-3-2 Speed Ignition', 'Proclaiming Tones for New Info', 'Referring Tones for Shared Context', 'Eliminating Flat Level Tones', 'Connected Speech & Rhythm', 'Storytelling Without Pausing', 'Week 2 Intonation Checkpoint',
+        'Active Chunk Mining from Context', '5-Minute Nonstop Thought Flow', 'Opinion & Argument Structuring', 'Feynman Teach-Me Clarity', 'Academic vs. Casual Registers', 'Listening for Prosodic Clues', 'Week 3 Integration Checkpoint',
+        'IELTS Part 1 Spontaneous Snap', 'IELTS Part 2 1-Min Prep Mastery', 'IELTS Part 3 Abstract Depth', 'Admissions: Tell Me About Yourself', 'Admissions: Passion & Projects', 'Admissions: Handling Curveballs', 'Full Mock Interview Endurance', 'C1 Polishing & Self-Critique', 'Day 30 Native Fluency Showcase'
+      ];
+
+      function getMissionsForDay(day) {
+        return [
+          { id: `d${day}-m1`, text: `Morning 10s Active Recall Drill on your Chunk Notebook`, tab: 'skills', sub: 'notebook' },
+          { id: `d${day}-m2`, text: `Complete 1 full 4-3-2 Speaking Drill (${DAY_THEMES[day - 1]})`, tab: 'speak' },
+          { id: `d${day}-m3`, text: `Practice 3 Tone Units in David Brazil Intonation Studio`, tab: 'speak' },
+          { id: `d${day}-m4`, text: `Detox 2 Vietlish sentences & save 2 native chunks`, tab: 'skills', sub: 'detox' },
+          { id: `d${day}-m5`, text: `10-min live voice session with AI Tutor`, tab: 'tutor' },
+          { id: `d${day}-m6`, text: `Play 1 round of Taboo Blitz or Tone Detective`, tab: 'play' }
+        ];
+      }
+
+      function renderSprintKPIs() {
+        document.getElementById('kpi-day').textContent = `Day ${appState.currentDay} / 30`;
+        document.getElementById('kpi-streak').textContent = `🔥 ${appState.streak} day${appState.streak > 1 ? 's' : ''}`;
+        document.getElementById('kpi-chunks').textContent = appState.chunks.length;
+        document.getElementById('kpi-minutes').textContent = `${appState.totalMinutes} min`;
+      }
+
+      function renderSprint() {
+        renderSprintKPIs();
+        const grid = document.getElementById('day-grid');
+        grid.innerHTML = '';
+        for (let d = 1; d <= 30; d++) {
+          const missions = getMissionsForDay(d);
+          const doneCount = missions.filter(m => appState.completedMissions[m.id]).length;
+          const btn = document.createElement('button');
+          btn.className = 'day-cell' + (d === appState.currentDay ? ' active' : doneCount === 6 ? ' done' : '');
+          btn.textContent = doneCount === 6 ? `✓${d}` : d;
+          btn.addEventListener('click', () => {
+            appState.currentDay = d;
+            saveState();
+            renderSprint();
+          });
+          grid.appendChild(btn);
+        }
+
+        const day = appState.currentDay;
+        const phaseIdx = Math.min(3, Math.floor((day - 1) / 7));
+        document.getElementById('phase-badge').textContent = PHASE_INFO[phaseIdx].name;
+        document.getElementById('selected-day-title').textContent = `Day ${day}: ${DAY_THEMES[day - 1]}`;
+        document.getElementById('selected-day-focus').textContent = PHASE_INFO[phaseIdx].focus;
+
+        const missions = getMissionsForDay(day);
+        const doneCount = missions.filter(m => appState.completedMissions[m.id]).length;
+        document.getElementById('day-progress-pill').textContent = `${doneCount} / 6 Done`;
+
+        const list = document.getElementById('mission-list');
+        list.innerHTML = '';
+        missions.forEach(m => {
+          const done = !!appState.completedMissions[m.id];
+          const row = document.createElement('div');
+          row.className = 'mission-item' + (done ? ' completed' : '');
+
+          const left = document.createElement('label');
+          left.className = 'row';
+          left.style.flex = '1';
+          left.style.cursor = 'pointer';
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.className = 'mission-check';
+          cb.checked = done;
+          cb.addEventListener('change', () => {
+            appState.completedMissions[m.id] = cb.checked;
+            saveState();
+            renderSprint();
+          });
+
+          const span = document.createElement('span');
+          span.style.fontWeight = '600';
+          span.textContent = m.text;
+          if (done) span.style.textDecoration = 'line-through';
+
+          left.append(cb, span);
+
+          const goBtn = document.createElement('button');
+          goBtn.className = 'btn btn-sm btn-outline';
+          goBtn.textContent = 'Go →';
+          goBtn.addEventListener('click', () => {
+            switchTab(m.tab);
+            if (m.sub) switchSkillsSub(m.sub);
+          });
+
+          row.append(left, goBtn);
+          list.appendChild(row);
+        });
+      }
+
+      /* ===================================================================
+         8. TAB 2: SPEAK LAB (4-3-2, RECORDING, ANALYZER, TONE STUDIO)
+         =================================================================== */
+      const SPEAK_TOPICS = [
+        { cat: 'Admissions Interview', text: 'Tell me about a time you failed or hit a major obstacle, and how it reshaped your approach.' },
+        { cat: 'IELTS Part 2', text: 'Describe a book, podcast, or video that changed the way you look at the world.' },
+        { cat: 'Daily Fluency', text: 'If you could redesign how English is taught in Vietnam, what three things would you change?' },
+        { cat: 'Admissions Interview', text: 'Why are you passionate about your chosen field, and what problem do you hope to solve?' },
+        { cat: 'IELTS Part 3', text: 'Do you think remote work and AI are making human communication stronger or weaker?' }
+      ];
+      let topicIdx = 0;
+
+      document.getElementById('btn-new-topic').addEventListener('click', () => {
+        topicIdx = (topicIdx + 1) % SPEAK_TOPICS.length;
+        document.getElementById('speak-topic-cat').textContent = SPEAK_TOPICS[topicIdx].cat;
+        document.getElementById('speak-topic-text').textContent = SPEAK_TOPICS[topicIdx].text;
+      });
+
+      // 4-3-2 Timer
+      let drillRounds = [120, 90, 60];
+      let drillRoundIdx = 0;
+      let drillRemaining = drillRounds[0];
+      let drillTimer = null;
+
+      function updateDrillUI() {
+        const m = String(Math.floor(drillRemaining / 60)).padStart(2, '0');
+        const s = String(drillRemaining % 60).padStart(2, '0');
+        document.getElementById('drill-timer-display').textContent = `${m}:${s}`;
+        document.getElementById('drill-round-label').textContent = `Round ${drillRoundIdx + 1} of 3`;
+      }
+
+      function setDrillMode(isFull) {
+        clearInterval(drillTimer); drillTimer = null;
+        drillRounds = isFull ? [240, 180, 120] : [120, 90, 60];
+        drillRoundIdx = 0;
+        drillRemaining = drillRounds[0];
+        document.getElementById('mode-sprint-btn').className = isFull ? 'btn btn-sm btn-outline' : 'btn btn-sm btn-matcha';
+        document.getElementById('mode-full-btn').className = isFull ? 'btn btn-sm btn-matcha' : 'btn btn-sm btn-outline';
+        document.getElementById('btn-drill-start').textContent = '▶ Start Round';
+        updateDrillUI();
+      }
+      document.getElementById('mode-sprint-btn').addEventListener('click', () => setDrillMode(false));
+      document.getElementById('mode-full-btn').addEventListener('click', () => setDrillMode(true));
+
+      document.getElementById('btn-drill-start').addEventListener('click', () => {
+        const btn = document.getElementById('btn-drill-start');
+        if (drillTimer) {
+          clearInterval(drillTimer); drillTimer = null;
+          btn.textContent = '▶ Resume';
+        } else {
+          btn.textContent = '⏸ Pause';
+          drillTimer = setInterval(() => {
+            if (drillRemaining > 0) {
+              drillRemaining--;
+              updateDrillUI();
+            } else {
+              clearInterval(drillTimer); drillTimer = null;
+              btn.textContent = '▶ Start Round';
+              showToast(`🎉 Round ${drillRoundIdx + 1} complete! Move to the next faster round!`, 'matcha');
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('btn-drill-next').addEventListener('click', () => {
+        clearInterval(drillTimer); drillTimer = null;
+        drillRoundIdx = (drillRoundIdx + 1) % 3;
+        drillRemaining = drillRounds[drillRoundIdx];
+        document.getElementById('btn-drill-start').textContent = '▶ Start Round';
+        updateDrillUI();
+      });
+
+      document.getElementById('btn-drill-reset').addEventListener('click', () => {
+        clearInterval(drillTimer); drillTimer = null;
+        drillRoundIdx = 0;
+        drillRemaining = drillRounds[0];
+        document.getElementById('btn-drill-start').textContent = '▶ Start Round';
+        updateDrillUI();
+      });
+
+      // MediaRecorder + SpeechRecognition
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let recognition = null;
+      let recStartTime = 0;
+      let lastRecSeconds = 60;
+
+      document.getElementById('btn-rec-start').addEventListener('click', async () => {
+        recStartTime = Date.now();
+        document.getElementById('rec-badge').classList.remove('hidden');
+        document.getElementById('btn-rec-start').classList.add('hidden');
+        document.getElementById('btn-rec-stop').classList.remove('hidden');
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            const player = document.getElementById('rec-audio-player');
+            player.src = URL.createObjectURL(blob);
+            player.classList.remove('hidden');
+            stream.getTracks().forEach(t => t.stop());
+          };
+          mediaRecorder.start();
+        } catch (err) {
+          showToast('⚠️ Mic permission needed for audio recording.', 'coral');
+        }
+
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SR) {
+          recognition = new SR();
+          recognition.lang = 'en-US';
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          const baseText = document.getElementById('speak-transcript').value.trim();
+          recognition.onresult = (ev) => {
+            let live = '';
+            for (let i = 0; i < ev.results.length; i++) live += ev.results[i][0].transcript + ' ';
+            document.getElementById('speak-transcript').value = (baseText ? baseText + ' ' : '') + live.trim();
+          };
+          try { recognition.start(); } catch (e) {}
+        }
+      });
+
+      document.getElementById('btn-rec-stop').addEventListener('click', () => {
+        lastRecSeconds = Math.max(10, Math.round((Date.now() - recStartTime) / 1000));
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        if (recognition) { try { recognition.stop(); } catch (e) {} }
+        document.getElementById('rec-badge').classList.add('hidden');
+        document.getElementById('btn-rec-start').classList.remove('hidden');
+        document.getElementById('btn-rec-stop').classList.add('hidden');
+        showToast(`🎙️ Saved ${lastRecSeconds}s recording! Click "Analyze Fluency".`, 'matcha');
+      });
+
+      // Scientific Fluency Analyzer
+      function countSyllables(word) {
+        const w = word.toLowerCase().replace(/[^a-z]/g, '');
+        if (!w) return 0;
+        if (w.length <= 3) return 1;
+        const m = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '').match(/[aeiouy]{1,2}/g);
+        return m ? m.length : 1;
+      }
+
+      document.getElementById('btn-analyze-fluency').addEventListener('click', () => {
+        const text = document.getElementById('speak-transcript').value.trim();
+        if (!text) { showToast('Please speak or paste a transcript first!', 'coral'); return; }
+        const words = text.split(/\s+/).filter(Boolean);
+        const totalSyl = words.reduce((acc, w) => acc + countSyllables(w), 0);
+        const fillers = (text.match(/\b(um|uh|uhm|err|emm|like|actually|basically)\b/gi) || []).length;
+        const pauses = (text.match(/(\.\.\.|,|—)/g) || []).length;
+        const durationSec = Math.max(15, lastRecSeconds);
+
+        const sr = Math.round((totalSyl / durationSec) * 60);
+        const pr = (((fillers + pauses) / durationSec) * 100).toFixed(1);
+        const ds = Math.round(fillers * 1.5);
+        const mlr = (totalSyl / Math.max(1, fillers + pauses + 1)).toFixed(1);
+
+        let ord = 2;
+        if (sr >= 162 && fillers <= 2) ord = 5;
+        else if (sr >= 140 && fillers <= 4) ord = 4;
+        else if (sr >= 110) ord = 3;
+        else if (sr < 75) ord = 1;
+
+        document.getElementById('m-sr').textContent = `${sr} syl/m`;
+        document.getElementById('m-pr').textContent = `${pr}%`;
+        document.getElementById('m-ds').textContent = `${ds}`;
+        document.getElementById('m-mlr').textContent = `${mlr} syl`;
+        document.getElementById('ordinate-badge').textContent = `Ordinate Level: ${ord} / 5`;
+
+        appState.speakingSessions.push({ date: new Date().toLocaleDateString(), sr, ord, fillers });
+        if (appState.speakingSessions.length > 20) appState.speakingSessions.shift();
+        saveState();
+        showToast(`📊 Fluency analyzed: ${sr} syl/min (Level ${ord}/5)`, 'matcha');
+      });
+
+      document.getElementById('btn-ai-professor').addEventListener('click', async () => {
+        const text = document.getElementById('speak-transcript').value.trim();
+        if (!text) { showToast('Please record or enter your speech first!', 'coral'); return; }
+        const out = document.getElementById('ai-professor-output');
+        out.classList.remove('hidden');
+        out.textContent = '✨ AI Linguistics Professor is analyzing your speech...';
+        try {
+          const reply = await callGemini(
+            `Analyze this Vietnamese B2 learner's spoken English transcript:\n"${text}"\n\nGive: 1) Vietlish/word-by-word spots fixed into natural C1 chunks, 2) Intonation/Tone Unit phrasing advice (Proclaiming ↘ vs Referring ↘↗), 3) One upgraded native version of their best paragraph.`,
+            'You are a warm, world-class English linguistics professor specializing in Vietnamese learners.'
+          );
+          out.textContent = reply;
+        } catch (err) {
+          out.textContent = `⚠️ ${err.message}`;
+        }
+      });
+
+      // David Brazil Tone Unit Studio
+      const TONE_CARDS = [
+        {
+          badge: 'Proclaiming ↘ (Fall)',
+          pill: 'pill-matcha',
+          desc: 'Declares NEW information the listener does not know yet.',
+          marked: '// he had a nasty ACCident ↘ // in his CAR ↘ //',
+          speak: 'He had a nasty accident, in his car.'
+        },
+        {
+          badge: 'Referring ↘↗ (Fall-Rise)',
+          pill: 'pill-lavender',
+          desc: 'Refers to SHARED background knowledge both speakers already know.',
+          marked: '// when I finish MIDdlemarch ↘↗ // I will read Adam BEDE ↘ //',
+          speak: 'When I finish Middlemarch, I will read Adam Bede.'
+        },
+        {
+          badge: 'Avoid Level Tone →',
+          pill: 'pill-coral',
+          desc: 'Flat monotone signals hesitation. Replace fillers with rhythmic chunks!',
+          marked: '// OFF the top of my HEAD ↘↗ // I would say TIME management ↘ //',
+          speak: 'Off the top of my head, I would say time management.'
+        }
+      ];
+
+      function renderToneStudio() {
+        const grid = document.getElementById('tone-studio-grid');
+        grid.innerHTML = '';
+        TONE_CARDS.forEach(t => {
+          const card = document.createElement('div');
+          card.className = 'card-soft stack';
+          card.style.gap = '8px';
+          card.innerHTML = `
+            <div><span class="pill-badge ${t.pill}">${t.badge}</span></div>
+            <div style="font-weight:800; font-size:14px;">${t.marked}</div>
+            <div class="muted" style="font-size:12px;">${t.desc}</div>
+          `;
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-sm btn-outline';
+          btn.textContent = '🔊 Listen & Shadow';
+          btn.setAttribute('data-speak', t.speak);
+          card.appendChild(btn);
+          grid.appendChild(card);
+        });
+      }
+
+      /* ===================================================================
+         9. TAB 3: AI TUTOR (4 PERSONAS)
+         =================================================================== */
+      const PERSONAS = {
+        interview: {
+          title: '🎓 University Admissions Interviewer',
+          desc: 'Sharp, encouraging admissions officer probing your passion, leadership, and intellectual curiosity.',
+          sys: 'You are a friendly yet sharp Ivy League university admissions interviewer. Ask one concise follow-up question at a time (under 60 words) to test authentic thinking.',
+          opener: 'Welcome! Tell me about a project or idea that genuinely excited you this past year.'
+        },
+        ielts: {
+          title: '📝 IELTS Speaking Mock Examiner',
+          desc: 'Simulates IELTS Parts 1, 2 (with 1-min prep), and 3 with natural examiner pacing.',
+          sys: 'You are a certified IELTS Speaking Examiner. Conduct a realistic speaking test, asking one question at a time and naturally transitioning from Part 1 to Part 2 and Part 3.',
+          opener: 'Good afternoon. Let us start with Part 1: What do you enjoy most about the city where you live?'
+        },
+        friend: {
+          title: '☕ Native Friend (Casual Immersion)',
+          desc: 'Relaxed coffee-shop chat packed with phrasal verbs, idioms, and natural reactions.',
+          sys: 'You are a warm native English-speaking friend chatting at a cafe. Use natural idioms and phrasal verbs, keep replies under 60 words, and keep the conversation flowing.',
+          opener: 'Hey! Long time no see! What have you been up to lately?'
+        },
+        feynman: {
+          title: '🧠 Feynman Teach-Me Mode',
+          desc: 'YOU are the teacher! Explain any concept clearly in English so your curious student understands.',
+          sys: 'You are a curious student in Feynman Mode. Ask the user to explain a concept simply, then ask one clarifying question to push their fluency and improvisation.',
+          opener: 'I am ready to learn! Pick any topic you know well and explain it to me in simple English.'
+        }
+      };
+
+      let activePersona = 'interview';
+      let chatHistory = [];
+
+      function appendChatBubble(role, text) {
+        const box = document.getElementById('tutor-chat-box');
+        const div = document.createElement('div');
+        div.className = `msg ${role === 'user' ? 'msg-user' : 'msg-ai'}`;
+        div.textContent = text;
+        if (role === 'ai') {
+          const play = document.createElement('button');
+          play.className = 'btn btn-sm btn-outline';
+          play.style.marginTop = '8px';
+          play.style.display = 'block';
+          play.textContent = '🔊 Listen';
+          play.setAttribute('data-speak', text);
+          div.appendChild(play);
+        }
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function setPersona(key) {
+        activePersona = key;
+        chatHistory = [{ role: 'ai', text: PERSONAS[key].opener }];
+        document.querySelectorAll('#persona-bar [data-persona]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-persona') === key);
+        });
+        document.getElementById('tutor-persona-title').textContent = PERSONAS[key].title;
+        document.getElementById('tutor-persona-desc').textContent = PERSONAS[key].desc;
+        document.getElementById('btn-ielts-prep').classList.toggle('hidden', key !== 'ielts');
+        document.getElementById('tutor-chat-box').innerHTML = '';
+        document.getElementById('tutor-grade-output').classList.add('hidden');
+        appendChatBubble('ai', PERSONAS[key].opener);
+      }
+
+      document.querySelectorAll('#persona-bar [data-persona]').forEach(b => {
+        b.addEventListener('click', () => setPersona(b.getAttribute('data-persona')));
+      });
+
+      document.getElementById('btn-clear-chat').addEventListener('click', () => setPersona(activePersona));
+
+      // IELTS 1-Min Prep Timer
+      let ieltsPrepTimer = null;
+      document.getElementById('btn-ielts-prep').addEventListener('click', () => {
+        const btn = document.getElementById('btn-ielts-prep');
+        if (ieltsPrepTimer) { clearInterval(ieltsPrepTimer); ieltsPrepTimer = null; btn.textContent = '⏱️ 1-Min Prep'; return; }
+        let sec = 60;
+        btn.textContent = `⏱️ ${sec}s`;
+        ieltsPrepTimer = setInterval(() => {
+          sec--;
+          btn.textContent = `⏱️ ${sec}s`;
+          if (sec <= 0) {
+            clearInterval(ieltsPrepTimer); ieltsPrepTimer = null;
+            btn.textContent = '⏱️ 1-Min Prep';
+            showToast('⏰ 1-minute prep is up! Start speaking your Part 2 answer.', 'matcha');
+          }
+        }, 1000);
+      });
+
+      async function sendTutorMessage() {
+        const inp = document.getElementById('tutor-input');
+        const text = inp.value.trim();
+        if (!text) return;
+        inp.value = '';
+        chatHistory.push({ role: 'user', text });
+        appendChatBubble('user', text);
+
+        const transcript = chatHistory.map(m => `${m.role === 'user' ? 'Student' : 'Tutor'}: ${m.text}`).join('\n');
+        try {
+          const reply = await callGemini(`${transcript}\nTutor:`, PERSONAS[activePersona].sys);
+          chatHistory.push({ role: 'ai', text: reply });
+          appendChatBubble('ai', reply);
+          if (document.getElementById('tutor-autoread').checked) VoiceEngine.speak(reply);
+        } catch (err) {
+          showToast(`⚠️ ${err.message}`, 'coral');
+        }
+      }
+
+      document.getElementById('btn-tutor-send').addEventListener('click', sendTutorMessage);
+      document.getElementById('tutor-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendTutorMessage(); });
+
+      // Tutor Voice Mic
+      document.getElementById('btn-tutor-mic').addEventListener('click', () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { showToast('Voice recognition not supported in this browser.', 'coral'); return; }
+        const rec = new SR();
+        rec.lang = 'en-US';
+        rec.onstart = () => showToast('🎙️ Listening... speak now!', 'lavender');
+        rec.onresult = (ev) => {
+          document.getElementById('tutor-input').value = ev.results[0][0].transcript;
+          sendTutorMessage();
+        };
+        rec.onerror = () => showToast('⚠️ Could not capture voice. Check mic permission.', 'coral');
+        rec.start();
+      });
+
+      // Grade Full Session
+      document.getElementById('btn-grade-session').addEventListener('click', async () => {
+        if (chatHistory.length < 2) { showToast('Have at least one exchange first!', 'coral'); return; }
+        const out = document.getElementById('tutor-grade-output');
+        out.classList.remove('hidden');
+        out.textContent = '✨ Grading your full conversation...';
+        const transcript = chatHistory.map(m => `${m.role === 'user' ? 'Student' : 'Tutor'}: ${m.text}`).join('\n');
+        try {
+          const grade = await callGemini(
+            `Grade this student's English conversation:\n${transcript}\n\nProvide: Estimated IELTS Band / CEFR level, 3 unnatural Vietlish phrases rewritten natively, and 2 actionable next-step tips.`,
+            'You are a strict yet supportive IELTS & Admissions coach.'
+          );
+          out.textContent = grade;
+        } catch (err) {
+          out.textContent = `⚠️ ${err.message}`;
+        }
+      });
+
+      /* ===================================================================
+         10. TAB 4: 4-SKILLS GYM
+         =================================================================== */
+      function switchSkillsSub(sub) {
+        ['detox', 'notebook', 'miner', 'writing'].forEach(s => {
+          document.getElementById(`sub-${s}`).classList.toggle('hidden', s !== sub);
+        });
+        document.querySelectorAll('#skills-subtab-bar [data-sub]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-sub') === sub);
+        });
+      }
+      document.querySelectorAll('#skills-subtab-bar [data-sub]').forEach(b => {
+        b.addEventListener('click', () => switchSkillsSub(b.getAttribute('data-sub')));
+      });
+
+      // 4.1 Vietlish Detox
+      document.getElementById('btn-run-detox').addEventListener('click', async () => {
+        const raw = document.getElementById('detox-input').value.trim();
+        if (!raw) { showToast('Enter a sentence to detox first!', 'coral'); return; }
+        const box = document.getElementById('detox-results');
+        box.classList.remove('hidden');
+        box.innerHTML = '<div class="card-soft">✨ Rewriting into 3 native registers...</div>';
+        try {
+          const res = await callGemini(
+            `Rewrite this Vietnamese-English sentence into 3 natural native registers. Return ONLY valid JSON with keys "casual", "interview", "ielts":\n"${raw}"`,
+            'Return strict JSON only without markdown fences.'
+          );
+          const cleaned = res.replace(/```json|```/g, '').trim();
+          const data = JSON.parse(cleaned);
+          const items = [
+            { label: '☕ Casual Native', pill: 'pill-matcha', text: data.casual, tag: 'Daily' },
+            { label: '🎓 Interview Polish', pill: 'pill-lavender', text: data.interview, tag: 'Interview' },
+            { label: '📝 IELTS C1+', pill: 'pill-butter', text: data.ielts, tag: 'IELTS' }
+          ];
+          box.innerHTML = '';
+          items.forEach(it => {
+            const card = document.createElement('div');
+            card.className = 'card-soft stack';
+            card.style.gap = '10px';
+            card.innerHTML = `<div><span class="pill-badge ${it.pill}">${it.label}</span></div><div style="font-weight:700;">${it.text}</div>`;
+            const actions = document.createElement('div');
+            actions.className = 'row';
+            const lBtn = document.createElement('button');
+            lBtn.className = 'btn btn-sm btn-outline';
+            lBtn.textContent = '🔊 Listen';
+            lBtn.setAttribute('data-speak', it.text);
+            const sBtn = document.createElement('button');
+            sBtn.className = 'btn btn-sm btn-matcha';
+            sBtn.textContent = '➕ Save';
+            sBtn.addEventListener('click', () => {
+              appState.chunks.unshift({
+                id: 'c' + Date.now(),
+                phrase: it.text.slice(0, 64),
+                meaning: `Detoxed from: "${raw.slice(0, 50)}"`,
+                example: it.text,
+                tag: it.tag,
+                day: `Day ${appState.currentDay}`
+              });
+              saveState();
+              renderChunks();
+              showToast('💾 Saved to Active Chunk Notebook!', 'matcha');
+            });
+            actions.append(lBtn, sBtn);
+            card.appendChild(actions);
+            box.appendChild(card);
+          });
+        } catch (err) {
+          box.innerHTML = `<div class="card-soft">⚠️ ${err.message}</div>`;
+        }
+      });
+
+      // 4.2 Active Chunk Notebook + 10s Recall Drill
+      function renderChunks() {
+        const filter = document.getElementById('chunk-filter').value;
+        const list = document.getElementById('chunk-list');
+        const filtered = appState.chunks.filter(c => filter === 'All' || c.tag === filter);
+        document.getElementById('chunk-count').textContent = filtered.length;
+        renderSprintKPIs();
+        list.innerHTML = '';
+        if (!filtered.length) {
+          list.innerHTML = '<div class="muted">No chunks in this filter yet. Add one on the left!</div>';
+          return;
+        }
+        filtered.forEach(c => {
+          const item = document.createElement('div');
+          item.className = 'card-soft between';
+          const left = document.createElement('div');
+          left.style.flex = '1';
+          left.innerHTML = `
+            <div class="row" style="gap:6px;">
+              <strong>${c.phrase}</strong>
+              <span class="pill-badge pill-matcha">${c.tag}</span>
+              <span class="muted" style="font-size:11px;">${c.day}</span>
+            </div>
+            ${c.meaning ? `<div class="muted" style="font-size:12px; margin-top:3px;">${c.meaning}</div>` : ''}
+            ${c.example ? `<div style="font-size:13px; margin-top:4px; font-style:italic;">"${c.example}"</div>` : ''}
+          `;
+          const right = document.createElement('div');
+          right.className = 'row';
+          const play = document.createElement('button');
+          play.className = 'btn btn-sm btn-outline';
+          play.textContent = '🔊';
+          play.setAttribute('data-speak', c.example || c.phrase);
+          const del = document.createElement('button');
+          del.className = 'btn btn-sm btn-outline';
+          del.textContent = '🗑️';
+          del.addEventListener('click', () => {
+            appState.chunks = appState.chunks.filter(x => x.id !== c.id);
+            saveState();
+            renderChunks();
+          });
+          right.append(play, del);
+          item.append(left, right);
+          list.appendChild(item);
+        });
+      }
+
+      document.getElementById('btn-add-chunk').addEventListener('click', () => {
+        const phrase = document.getElementById('chunk-phrase').value.trim();
+        if (!phrase) { showToast('Enter a chunk phrase first!', 'coral'); return; }
+        appState.chunks.unshift({
+          id: 'c' + Date.now(),
+          phrase,
+          meaning: document.getElementById('chunk-meaning').value.trim(),
+          example: document.getElementById('chunk-example').value.trim(),
+          tag: document.getElementById('chunk-tag').value,
+          day: document.getElementById('chunk-day').value.trim() || `Day ${appState.currentDay}`
+        });
+        document.getElementById('chunk-phrase').value = '';
+        document.getElementById('chunk-meaning').value = '';
+        document.getElementById('chunk-example').value = '';
+        saveState();
+        renderChunks();
+        showToast('💾 Chunk saved!', 'matcha');
+      });
+      document.getElementById('chunk-filter').addEventListener('change', renderChunks);
+
+      // 10s Recall Drill
+      let recallTimer = null;
+      let recallIdx = 0;
+      function showRecallItem() {
+        if (!appState.chunks.length) { showToast('Add at least 1 chunk first!', 'coral'); return; }
+        clearInterval(recallTimer);
+        const c = appState.chunks[recallIdx % appState.chunks.length];
+        document.getElementById('recall-box').classList.remove('hidden');
+        document.getElementById('recall-prompt').textContent = c.phrase;
+        document.getElementById('recall-hint').textContent = c.meaning || 'Build a full natural sentence out loud!';
+        let sec = 10;
+        document.getElementById('recall-countdown').textContent = `${sec}s`;
+        recallTimer = setInterval(() => {
+          sec--;
+          document.getElementById('recall-countdown').textContent = `${sec}s`;
+          if (sec <= 0) {
+            clearInterval(recallTimer);
+            showToast('⏰ Time! Click Next Chunk to keep going!', 'coral');
+          }
+        }, 1000);
+      }
+      document.getElementById('btn-start-recall').addEventListener('click', () => { recallIdx = 0; showRecallItem(); });
+      document.getElementById('btn-recall-next').addEventListener('click', () => { recallIdx++; showRecallItem(); });
+      document.getElementById('btn-recall-stop').addEventListener('click', () => {
+        clearInterval(recallTimer);
+        document.getElementById('recall-box').classList.add('hidden');
+      });
+
+      // 4.3 Listen & Read Miner
+      const MINER_PASSAGES = [
+        {
+          title: 'University Interview Mindset',
+          plain: 'When interviewers ask tough questions, do not freeze up. Take a breath, buy yourself a second, and walk them through your thought process. What truly sets candidates apart is intellectual curiosity.',
+          chunks: [
+            { p: 'freeze up', m: 'become unable to speak due to nervousness' },
+            { p: 'buy yourself a second', m: 'use a natural phrase to gain thinking time' },
+            { p: 'walk them through', m: 'explain step by step clearly' },
+            { p: 'sets candidates apart', m: 'makes someone stand out from others' }
+          ]
+        },
+        {
+          title: 'AI & Modern Productivity',
+          plain: 'Technology is a double-edged sword. On the one hand, it streamlines repetitive tasks; on the other hand, we have to make a conscious effort to stay deeply focused without getting sidetracked.',
+          chunks: [
+            { p: 'a double-edged sword', m: 'something with both advantages and disadvantages' },
+            { p: 'streamlines repetitive tasks', m: 'makes routine work faster and smoother' },
+            { p: 'make a conscious effort', m: 'deliberately try to do something' },
+            { p: 'getting sidetracked', m: 'losing focus on your main goal' }
+          ]
+        }
+      ];
+
+      let selectedMinerChunk = null;
+      function renderMiner() {
+        const sel = document.getElementById('miner-select');
+        if (!sel.options.length) {
+          MINER_PASSAGES.forEach((p, i) => {
+            const opt = document.createElement('option');
+            opt.value = i; opt.textContent = p.title;
+            sel.appendChild(opt);
+          });
+        }
+        const p = MINER_PASSAGES[sel.value || 0];
+        document.getElementById('btn-miner-listen').setAttribute('data-speak', p.plain);
+        let html = p.plain;
+        p.chunks.forEach((c, idx) => {
+          html = html.replace(c.p, `<span class="miner-chunk" data-midx="${idx}">${c.p}</span>`);
+        });
+        const container = document.getElementById('miner-passage');
+        container.innerHTML = html;
+        container.querySelectorAll('.miner-chunk').forEach(el => {
+          el.addEventListener('click', () => {
+            const c = p.chunks[el.getAttribute('data-midx')];
+            selectedMinerChunk = { ...c, example: p.plain };
+            document.getElementById('miner-sel-phrase').textContent = c.p;
+            document.getElementById('miner-sel-meaning').textContent = c.m;
+            document.getElementById('btn-miner-speak-sel').setAttribute('data-speak', c.p);
+            document.getElementById('miner-selected-bar').classList.remove('hidden');
+            VoiceEngine.speak(c.p);
+          });
+        });
+      }
+      document.getElementById('miner-select').addEventListener('change', renderMiner);
+      document.getElementById('btn-miner-save-sel').addEventListener('click', () => {
+        if (!selectedMinerChunk) return;
+        appState.chunks.unshift({
+          id: 'c' + Date.now(),
+          phrase: selectedMinerChunk.p,
+          meaning: selectedMinerChunk.m,
+          example: selectedMinerChunk.example,
+          tag: 'IELTS',
+          day: `Day ${appState.currentDay}`
+        });
+        saveState();
+        renderChunks();
+        showToast(`💾 Saved "${selectedMinerChunk.p}" to Notebook!`, 'matcha');
+      });
+
+      // 4.4 5-Min Rapid Writing Clinic
+      const WRITING_PROMPTS = [
+        'Do you think AI will make human creativity more valuable or less valuable in the next decade?',
+        'What is one habit that has had the biggest positive impact on your life so far?',
+        'Should universities prioritize practical real-world projects over traditional exams?'
+      ];
+      let wPromptIdx = 0;
+      let wTimer = null;
+      document.getElementById('btn-writing-prompt').addEventListener('click', () => {
+        wPromptIdx = (wPromptIdx + 1) % WRITING_PROMPTS.length;
+        document.getElementById('writing-prompt-text').textContent = WRITING_PROMPTS[wPromptIdx];
+      });
+      document.getElementById('writing-area').addEventListener('input', (e) => {
+        const words = e.target.value.trim().split(/\s+/).filter(Boolean).length;
+        document.getElementById('writing-word-count').textContent = `${words} words`;
+      });
+      document.getElementById('btn-writing-start').addEventListener('click', () => {
+        const btn = document.getElementById('btn-writing-start');
+        if (wTimer) { clearInterval(wTimer); wTimer = null; btn.textContent = '▶ Start 5m'; return; }
+        let sec = 300;
+        btn.textContent = '⏹ Stop';
+        wTimer = setInterval(() => {
+          sec--;
+          const m = String(Math.floor(sec / 60)).padStart(2, '0');
+          const s = String(sec % 60).padStart(2, '0');
+          document.getElementById('writing-timer').textContent = `${m}:${s}`;
+          if (sec <= 0) { clearInterval(wTimer); wTimer = null; btn.textContent = '▶ Start 5m'; showToast('⏰ 5 minutes up! Click AI Rewrite & Critique.', 'matcha'); }
+        }, 1000);
+      });
+      document.getElementById('btn-writing-critique').addEventListener('click', async () => {
+        const text = document.getElementById('writing-area').value.trim();
+        if (!text) { showToast('Write a few sentences first!', 'coral'); return; }
+        const out = document.getElementById('writing-feedback');
+        out.classList.remove('hidden');
+        out.textContent = '✨ AI is polishing your rapid writing...';
+        try {
+          out.textContent = await callGemini(
+            `Critique and upgrade this 5-minute rapid writing piece by a B2 learner:\n"${text}"\n\nGive: 1) Band estimate, 2) Top 3 natural C1 upgrades, 3) A polished native version.`,
+            'Be concise, encouraging, and practical.'
+          );
+        } catch (err) {
+          out.textContent = `⚠️ ${err.message}`;
+        }
+      });
+
+      /* ===================================================================
+         11. TAB 5: PLAY & LEARN (3 GAMES)
+         =================================================================== */
+      document.querySelectorAll('#game-subtab-bar [data-game]').forEach(b => {
+        b.addEventListener('click', () => {
+          const g = b.getAttribute('data-game');
+          ['taboo', 'quiz', 'tone'].forEach(x => document.getElementById(`game-${x}`).classList.toggle('hidden', x !== g));
+          document.querySelectorAll('#game-subtab-bar [data-game]').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-game') === g));
+        });
+      });
+
+      // Game 1: Taboo Blitz
+      const TABOO_CARDS = [
+        { word: 'PROCRASTINATION', ban: ['delay', 'later', 'lazy', 'homework'] },
+        { word: 'RESILIENCE', ban: ['strong', 'fail', 'give up', 'tough'] },
+        { word: 'NETWORKING', ban: ['friends', 'business', 'meet', 'LinkedIn'] },
+        { word: 'CURIOSITY', ban: ['ask', 'question', 'learn', 'wonder'] },
+        { word: 'BURNOUT', ban: ['tired', 'work', 'stress', 'exhausted'] }
+      ];
+      let tabooIdx = 0;
+      let tabooTimer = null;
+      function renderTaboo() {
+        const c = TABOO_CARDS[tabooIdx % TABOO_CARDS.length];
+        document.getElementById('taboo-word').textContent = c.word;
+        document.getElementById('taboo-forbidden').innerHTML = c.ban.map(w => `<span class="pill-badge pill-coral">${w}</span>`).join('');
+        document.getElementById('taboo-score').textContent = `Score: ${appState.gameScores.taboo}`;
+      }
+      document.getElementById('btn-taboo-start').addEventListener('click', () => {
+        clearInterval(tabooTimer);
+        let sec = 30;
+        document.getElementById('taboo-timer').textContent = `${sec}s`;
+        tabooTimer = setInterval(() => {
+          sec--;
+          document.getElementById('taboo-timer').textContent = `${sec}s`;
+          if (sec <= 0) { clearInterval(tabooTimer); showToast('⏰ Time is up! Great paraphrasing!', 'lavender'); }
+        }, 1000);
+      });
+      document.getElementById('btn-taboo-got').addEventListener('click', () => {
+        appState.gameScores.taboo++;
+        tabooIdx++;
+        saveState();
+        renderTaboo();
+      });
+      document.getElementById('btn-taboo-skip').addEventListener('click', () => { tabooIdx++; renderTaboo(); });
+
+      // Game 2: Vietlish vs. Native Quiz
+      const QUIZ_ITEMS = [
+        {
+          q: 'Which sentence sounds truly native instead of word-by-word Vietnamese?',
+          opts: ['I very like hanging out with my friends.', 'I am really into hanging out with my friends.', 'I so much enjoy to hang out with friends.'],
+          ans: 1,
+          exp: '"I am really into..." is natural native English; "very like" is direct word-by-word from "rất thích".'
+        },
+        {
+          q: 'How do native speakers say "mở đèn lên"?',
+          opts: ['Open the light, please.', 'Turn on the light, please.', 'Start the light, please.'],
+          ans: 1,
+          exp: 'Always use "turn on / switch on" for electrical devices, never "open".'
+        },
+        {
+          q: 'Best natural replacement for "This job helps me open my mind":',
+          opts: ['This job broadens my horizons.', 'This job opens my brain widely.', 'This job makes my head bigger.'],
+          ans: 0,
+          exp: '"Broaden my horizons" or "give me a fresh perspective" are C1 native chunks.'
+        }
+      ];
+      let quizIdx = 0;
+      function renderQuiz() {
+        const item = QUIZ_ITEMS[quizIdx % QUIZ_ITEMS.length];
+        document.getElementById('quiz-score').textContent = `Score: ${appState.gameScores.quiz}`;
+        document.getElementById('quiz-question').textContent = item.q;
+        document.getElementById('quiz-explain').classList.add('hidden');
+        const box = document.getElementById('quiz-options');
+        box.innerHTML = '';
+        item.opts.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-outline';
+          btn.style.justifyContent = 'flex-start';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => {
+            const exp = document.getElementById('quiz-explain');
+            exp.classList.remove('hidden');
+            if (i === item.ans) {
+              appState.gameScores.quiz++;
+              saveState();
+              document.getElementById('quiz-score').textContent = `Score: ${appState.gameScores.quiz}`;
+              exp.textContent = `✅ Spot on! ${item.exp}`;
+            } else {
+              exp.textContent = `❌ Not quite. ${item.exp}`;
+            }
+          });
+          box.appendChild(btn);
+        });
+      }
+      document.getElementById('btn-quiz-next').addEventListener('click', () => { quizIdx++; renderQuiz(); });
+
+      // Game 3: Tone Detective
+      const TONE_CASES = [
+        {
+          ctx: 'Your friend asks where you are traveling next month. You announce your destination:',
+          sent: '// I am flying to LONDON ↘ //',
+          speak: 'I am flying to London.',
+          ans: 'proclaim',
+          exp: 'Proclaiming (↘ Fall): You are delivering brand-new information to your listener.'
+        },
+        {
+          ctx: 'Both you and your colleague know you have been working on a tough report:',
+          sent: '// Once I finish THAT report ↘↗ // I will join the meeting ↘ //',
+          speak: 'Once I finish that report, I will join the meeting.',
+          ans: 'refer',
+          exp: 'Referring (↘↗ Fall-Rise) on the first clause signals shared background knowledge.'
+        }
+      ];
+      let toneIdx = 0;
+      function renderToneGame() {
+        const c = TONE_CASES[toneIdx % TONE_CASES.length];
+        document.getElementById('tone-score').textContent = `Score: ${appState.gameScores.tone}`;
+        document.getElementById('tone-q-context').textContent = c.ctx;
+        document.getElementById('tone-q-sentence').textContent = c.sent;
+        document.getElementById('btn-tone-play').setAttribute('data-speak', c.speak);
+        document.getElementById('tone-explain').classList.add('hidden');
+      }
+      function checkToneAns(choice) {
+        const c = TONE_CASES[toneIdx % TONE_CASES.length];
+        const exp = document.getElementById('tone-explain');
+        exp.classList.remove('hidden');
+        if (choice === c.ans) {
+          appState.gameScores.tone++;
+          saveState();
+          document.getElementById('tone-score').textContent = `Score: ${appState.gameScores.tone}`;
+          exp.textContent = `✅ Correct! ${c.exp}`;
+        } else {
+          exp.textContent = `❌ Good try! ${c.exp}`;
+        }
+      }
+      document.getElementById('btn-tone-proclaim').addEventListener('click', () => checkToneAns('proclaim'));
+      document.getElementById('btn-tone-refer').addEventListener('click', () => checkToneAns('refer'));
+      document.getElementById('btn-tone-next').addEventListener('click', () => { toneIdx++; renderToneGame(); });
+
+      /* ===================================================================
+         12. TAB 6: AI COACH (SVG CHARTS + ADAPTIVE PLAN)
+         =================================================================== */
+      function renderCoachCharts() {
+        const sessions = appState.speakingSessions;
+        const avgSr = sessions.length ? Math.round(sessions.reduce((a, s) => a + s.sr, 0) / sessions.length) : 0;
+        const latestOrd = sessions.length ? sessions[sessions.length - 1].ord : '—';
+        const totalDone = Object.values(appState.completedMissions).filter(Boolean).length;
+
+        document.getElementById('coach-avg-sr').textContent = `${avgSr} syl/m`;
+        document.getElementById('coach-ordinate').textContent = `${latestOrd} / 5`;
+        document.getElementById('coach-sessions').textContent = sessions.length;
+        document.getElementById('coach-missions').textContent = `${totalDone} / 180`;
+
+        // Speech Rate SVG Line Chart
+        const srData = sessions.length ? sessions.map(s => s.sr) : [115, 128, 142, 155, 168];
+        const w = 360, h = 150, pad = 24;
+        const maxVal = Math.max(230, ...srData);
+        const pts = srData.map((v, i) => {
+          const x = pad + (i / Math.max(1, srData.length - 1)) * (w - pad * 2);
+          const y = h - pad - (v / maxVal) * (h - pad * 2);
+          return `${x},${y}`;
+        }).join(' ');
+        const targetY = h - pad - (162 / maxVal) * (h - pad * 2);
+
+        document.getElementById('chart-sr').innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" width="100%" height="150">
+            <line x1="${pad}" y1="${targetY}" x2="${w - pad}" y2="${targetY}" stroke="#4CAF7C" stroke-dasharray="4 4" stroke-width="1.5" />
+            <text x="${w - pad - 56}" y="${targetY - 5}" font-size="10" fill="#3B8F63" font-weight="700">162 target</text>
+            <polyline fill="none" stroke="#8B7CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+            ${srData.map((v, i) => {
+              const x = pad + (i / Math.max(1, srData.length - 1)) * (w - pad * 2);
+              const y = h - pad - (v / maxVal) * (h - pad * 2);
+              return `<circle cx="${x}" cy="${y}" r="4.5" fill="#4CAF7C" />`;
+            }).join('')}
+          </svg>
+        `;
+
+        // Daily Study Minutes SVG Bar Chart
+        const mins = appState.dailyMinutes;
+        const maxM = Math.max(30, ...mins);
+        const bars = mins.map((m, i) => {
+          const bw = 28;
+          const x = 22 + i * 48;
+          const bh = Math.max(6, (m / maxM) * 100);
+          const y = 125 - bh;
+          return `
+            <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${i === 6 ? '#FF7E67' : '#4CAF7C'}" />
+            <text x="${x + 14}" y="142" text-anchor="middle" font-size="10" fill="#6B7280">D${i + 1}</text>
+          `;
+        }).join('');
+        document.getElementById('chart-time').innerHTML = `<svg viewBox="0 0 360 150" width="100%" height="150">${bars}</svg>`;
+
+        if (appState.adaptivePlan) {
+          document.getElementById('adaptive-plan-output').textContent = appState.adaptivePlan;
+        }
+      }
+
+      document.getElementById('btn-gen-plan').addEventListener('click', async () => {
+        const out = document.getElementById('adaptive-plan-output');
+        out.textContent = '✨ AI Coach is analyzing your history...';
+        const summary = `Current Day: ${appState.currentDay}/30. Total Study Minutes: ${appState.totalMinutes}. Speaking Sessions: ${JSON.stringify(appState.speakingSessions.slice(-5))}. Recent Chunks: ${appState.chunks.slice(0, 6).map(c => c.phrase).join(', ')}.`;
+        try {
+          const plan = await callGemini(
+            `Based on this Vietnamese B2 learner's data:\n${summary}\n\nCreate a crisp, high-impact adaptive study prescription for the next 3 days focusing on their weakest fluency metric.`,
+            'You are an expert personal English fluency coach.'
+          );
+          appState.adaptivePlan = plan;
+          saveState();
+          out.textContent = plan;
+        } catch (err) {
+          out.textContent = `⚠️ ${err.message}`;
+        }
+      });
+
+      /* ===================================================================
+         13. SETTINGS MODAL, QUICK TRANSFER, BACKUP & RESET
+         =================================================================== */
+      const settingsModal = document.getElementById('settings-modal');
+      const resetModal = document.getElementById('reset-modal');
+
+      function openSettings() {
+        document.getElementById('cfg-api-key').value = userConfig.apiKey || '';
+        document.getElementById('cfg-model').value = userConfig.model || 'gemini-2.5-flash';
+        document.getElementById('cfg-fb-url').value = userConfig.firebaseUrl || '';
+        document.getElementById('cfg-sync-id').value = userConfig.syncCode || '';
+        settingsModal.classList.remove('hidden');
+      }
+
+      document.getElementById('btn-open-settings').addEventListener('click', openSettings);
+      document.getElementById('btn-close-settings').addEventListener('click', () => settingsModal.classList.add('hidden'));
+      settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.classList.add('hidden'); });
+
+      document.getElementById('btn-toggle-key').addEventListener('click', () => {
+        const inp = document.getElementById('cfg-api-key');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('btn-test-ai').addEventListener('click', async () => {
+        userConfig.apiKey = document.getElementById('cfg-api-key').value.trim();
+        userConfig.model = document.getElementById('cfg-model').value;
+        saveConfig();
+        const btn = document.getElementById('btn-test-ai');
+        btn.disabled = true; btn.textContent = 'Testing...';
+        try {
+          const r = await callGemini('Reply in 4 words: FluencyBloom AI is ready!', 'Be concise.');
+          showToast(`✅ ${r.trim().slice(0, 42)}`, 'matcha');
+        } catch (err) {
+          showToast(`❌ ${err.message}`, 'coral');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Test AI';
+        }
+      });
+
+      document.getElementById('btn-save-cfg').addEventListener('click', async () => {
+        userConfig.apiKey = document.getElementById('cfg-api-key').value.trim();
+        userConfig.model = document.getElementById('cfg-model').value;
+        userConfig.firebaseUrl = cleanUrl(document.getElementById('cfg-fb-url').value);
+        userConfig.syncCode = cleanCode(document.getElementById('cfg-sync-id').value);
+        document.getElementById('cfg-sync-id').value = userConfig.syncCode;
+        saveConfig();
+        showToast('💾 Settings saved locally!', 'matcha');
+        if (getCloudEndpoint()) await pullCloud(false);
+        else setSyncStatus('', userConfig.apiKey ? 'AI Ready' : 'Cloud & AI');
+      });
+
+      document.getElementById('btn-sync-now').addEventListener('click', async () => {
+        if (!getCloudEndpoint()) { showToast('Save Firebase URL & Sync Code first!', 'coral'); return; }
+        await pushCloud(false);
+      });
+
+      document.getElementById('btn-test-cloud').addEventListener('click', async () => {
+        userConfig.firebaseUrl = cleanUrl(document.getElementById('cfg-fb-url').value);
+        userConfig.syncCode = cleanCode(document.getElementById('cfg-sync-id').value);
+        saveConfig();
+        if (!getCloudEndpoint()) { showToast('Enter both Firebase URL & Sync Code!', 'coral'); return; }
+        await pullCloud(false);
+      });
+
+      // Quick 2-Second Setup Transfer
+      document.getElementById('btn-copy-setup').addEventListener('click', () => {
+        userConfig.apiKey = document.getElementById('cfg-api-key').value.trim();
+        userConfig.model = document.getElementById('cfg-model').value;
+        userConfig.firebaseUrl = cleanUrl(document.getElementById('cfg-fb-url').value);
+        userConfig.syncCode = cleanCode(document.getElementById('cfg-sync-id').value);
+        saveConfig();
+        const str = btoa(unescape(encodeURIComponent(JSON.stringify(userConfig))));
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('📋 Setup String copied! Paste it on your iPhone/Tablet.', 'lavender');
+      });
+
+      document.getElementById('btn-show-paste').addEventListener('click', () => {
+        document.getElementById('paste-setup-row').classList.toggle('hidden');
+      });
+
+      document.getElementById('btn-apply-setup').addEventListener('click', async () => {
+        const raw = document.getElementById('cfg-paste-input').value.trim();
+        if (!raw) return;
+        try {
+          Object.assign(userConfig, JSON.parse(decodeURIComponent(escape(atob(raw)))));
+          saveConfig();
+          openSettings();
+          document.getElementById('paste-setup-row').classList.add('hidden');
+          showToast('✅ Setup imported! Connecting to Cloud...', 'matcha');
+          if (getCloudEndpoint()) await pullCloud(false);
+        } catch (e) {
+          showToast('❌ Invalid Setup String.', 'coral');
+        }
+      });
+
+      // Export / Import JSON & Updates
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `fluencybloom-backup-day${appState.currentDay}.json`;
+        a.click();
+        showToast('⬇ Backup JSON exported!', 'matcha');
+      });
+
+      document.getElementById('file-import-json').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            appState = Object.assign(createFreshState(), JSON.parse(reader.result));
+            saveState();
+            renderAll();
+            showToast('⬆ Backup imported successfully!', 'matcha');
+          } catch (err) {
+            showToast('❌ Invalid JSON file.', 'coral');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btn-check-updates').addEventListener('click', () => {
+        const u = new URL(window.location.href);
+        u.searchParams.set('v', Date.now());
+        window.location.replace(u.toString());
+      });
+
+      // Reset Confirmation Modal
+      document.getElementById('btn-open-reset').addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+        resetModal.classList.remove('hidden');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => resetModal.classList.add('hidden'));
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        appState = createFreshState();
+        saveState();
+        renderAll();
+        resetModal.classList.add('hidden');
+        showToast('🔄 Memory reset cleanly to Day 1!', 'matcha');
+      });
+
+      /* ===================================================================
+         14. BOOTSTRAP
+         =================================================================== */
+      function renderAll() {
+        renderSprint();
+        renderToneStudio();
+        renderChunks();
+        renderMiner();
+        renderTaboo();
+        renderQuiz();
+        renderToneGame();
+        renderCoachCharts();
+      }
+
+      window.onload = function () {
+        loadConfig();
+        loadLocalState();
+        initPWA();
+        setPersona('interview');
+        renderAll();
+        if (getCloudEndpoint()) {
+          pullCloud(true);
+        } else if (userConfig.apiKey) {
+          setSyncStatus('', 'AI Ready');
+        }
+        window.addEventListener('focus', () => { if (getCloudEndpoint()) pullCloud(true); });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && getCloudEndpoint()) pullCloud(true);
+        });
+      };
+    })();
+  </script>
+</body>
+</html>
